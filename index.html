@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Site oficial de Adilson de Souza Filho. Livros, teologia, filosofia, educação e pesquisas.">
+<meta name="author" content="Adilson de Souza Filho">
+
+<title>Adilson de Souza Filho | Autor</title>
+
+<style>
+
+:root {
+    --navy: #14263d;
+    --gold: #b99a62;
+    --ink: #273344;
+    --muted: #687586;
+    --paper: #f7f5f0;
+    --white: #fff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+}
+
+/* CABEÇALHO */
+
+header {
+    background: var(--navy);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 3px solid var(--gold);
+}
+
+.nav {
+    max-width: 1120px;
+    margin: auto;
+    padding: 15px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand {
+    font-size: 1.1rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.brand small {
+    display: block;
+    color: #d6c39f;
+    font: .65rem Arial, sans-serif;
+    letter-spacing: .2em;
+    margin-top: 3px;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font: .85rem Arial, sans-serif;
+}
+
+nav a:hover {
+    color: #e4c98f;
+}
+
+/* DESTAQUE PRINCIPAL */
+
+.hero {
+    background:
+        linear-gradient(115deg, rgba(15,34,56,.97), rgba(27,49,72,.88)),
+        radial-gradient(circle at 80% 30%, #6b6b62, transparent 45%);
+    color: white;
+    padding: 105px 24px 110px;
+}
+
+.hero-inner {
+    max-width: 1120px;
+    margin: auto;
+}
+
+.eyebrow {
+    font: .75rem Arial, sans-serif;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: #dfc58e;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 6vw, 4.8rem);
+    line-height: 1.05;
+    font-weight: normal;
+    max-width: 780px;
+    margin: 18px 0;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: #e2e7ec;
+    max-width: 650px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 13px 22px;
+    background: var(--gold);
+    color: #14263d;
+    text-decoration: none;
+    font: bold .82rem Arial, sans-serif;
+    letter-spacing: .06em;
+    border-radius: 2px;
+}
+
+.btn:hover {
+    background: #d2b77f;
+}
+
+/* SEÇÕES */
+
+section {
+    max-width: 1120px;
+    margin: auto;
+    padding: 76px 24px;
+}
+
+.section-kicker {
+    font: .72rem Arial, sans-serif;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: #9a7c47;
+}
+
+h2 {
+    font-size: 2.3rem;
+    font-weight: normal;
+    color: var(--navy);
+    margin: 8px 0 24px;
+}
+
+.intro {
+    max-width: 760px;
+    color: var(--muted);
+    font-size: 1.08rem;
+}
+
+/* CATÁLOGO DE LIVROS */
+
+.books {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    margin-top: 34px;
+}
+
+.book {
+    background: white;
+    border: 1px solid #e7e1d6;
+    padding: 25px;
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 24px #172b3b0b;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.book:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px #172b3b18;
+}
+
+.book-link {
+    display: block;
+    text-decoration: none;
+}
+
+.cover-img {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+    display: block;
+    background: #fff;
+    margin-bottom: 20px;
+}
+
+.book h3 {
+    font-size: 1.2rem;
+    line-height: 1.3;
+    color: var(--navy);
+    margin: 0 0 18px;
+}
+
+.book .buy-link {
+    margin-top: auto;
+    color: #8a6d3b;
+    font: bold .78rem Arial, sans-serif;
+    text-decoration: none;
+    letter-spacing: .06em;
+}
+
+.book .buy-link:hover {
+    color: var(--navy);
+}
+
+/* ÁREAS DE CONHECIMENTO */
+
+.band {
+    background: #eae6dd;
+}
+
+.band section {
+    padding-top: 65px;
+    padding-bottom: 65px;
+}
+
+.areas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.area {
+    padding: 22px;
+    background: #fff;
+    border-top: 3px solid var(--gold);
+}
+
+.area h3 {
+    color: var(--navy);
+    margin: 0 0 8px;
+}
+
+.area p {
+    font: .9rem Arial, sans-serif;
+    color: var(--muted);
+    margin: 0;
+}
+
+/* SOBRE O AUTOR */
+
+.about {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.quote {
+    padding: 35px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 1.45rem;
+    line-height: 1.4;
+    border-left: 5px solid var(--gold);
+}
+
+.quote small {
+    display: block;
+    margin-top: 18px;
+    font: .72rem Arial, sans-serif;
+    color: #d6c39f;
+    letter-spacing: .12em;
+}
+
+/* RODAPÉ */
+
+footer {
+    background: #101f31;
+    color: #d9e0e7;
+    padding: 35px 24px;
+    text-align: center;
+    font: .82rem Arial, sans-serif;
+}
+
+footer a {
+    color: #e2c78d;
+    text-decoration: none;
+}
+
+/* RESPONSIVIDADE */
+
+@media(max-width:700px) {
+
+    .nav {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    nav {
+        gap: 13px;
+    }
+
+    .hero {
+        padding: 75px 24px;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 55px 22px;
+    }
+
+    .cover-img {
+        height: 260px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- CABEÇALHO -->
+
+<header>
+
+<div class="nav">
+
+    <div class="brand">
+        Adilson de Souza Filho
+        <small>Autor · Teologia · Filosofia · Educação</small>
+    </div>
+
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#livros">Livros</a>
+        <a href="#temas">Áreas</a>
+        <a href="#autor">O autor</a>
+    </nav>
+
+</div>
+
+</header>
+
+<main>
+
+<!-- PÁGINA INICIAL -->
+
+<div class="hero" id="inicio">
+
+<div class="hero-inner">
+
+    <div class="eyebrow">
+        Pensamento, fé e conhecimento
+    </div>
+
+    <h1>
+        Ideias que provocam diálogo e reflexão.
+    </h1>
+
+    <p>
+        Um espaço dedicado a livros, estudos e reflexões
+        nas interfaces entre teologia, filosofia,
+        educação e cultura.
+    </p>
+
+    <a class="btn" href="#livros">
+        CONHEÇA AS PUBLICAÇÕES
+    </a>
+
+</div>
+
+</div>
+
+<!-- LIVROS -->
+
+<section id="livros">
+
+    <div class="section-kicker">
+        Biblioteca do autor
+    </div>
+
+    <h2>Livros e publicações</h2>
+
+    <p class="intro">
+        Conheça as publicações de Adilson de Souza Filho.
+        Obras que abordam questões teológicas, filosóficas,
+        educacionais e culturais.
+    </p>
+
+    <div class="books">
+
+        <!-- LIVRO 1 -->
+
+        <article class="book">
+
+            <a class="book-link"
+               href="https://www.amazon.com.br/interpretar-textos-Adilson-Souza-Filho-ebook/dp/B0HMMGFKM4"
+               target="_blank" rel="noopener">
+
+                <img class="cover-img"
+                     src="assets/1.jpg"
+                     alt="Capa do livro Interpretar Textos">
+
+            </a>
+
+            <h3>Interpretar Textos</h3>
+
+            <a class="buy-link"
+               href="https://www.amazon.com.br/interpretar-textos-Adilson-Souza-Filho-ebook/dp/B0HMMGFKM4"
+               target="_blank" rel="noopener">
+                COMPRAR NA AMAZON ↗
+            </a>
+
+        </article>
+
+        <!-- LIVRO 2 -->
+
+        <article class="book">
+
+            <a class="book-link"
+               href="https://www.amazon.com.br/s?k=G%C3%AAnesis+e+a+part%C3%ADcula+de+Deus+Adilson+de+Souza+Filho"
+               target="_blank" rel="noopener">
+
+                <img class="cover-img"
+                     src="assets/2.jpg"
+                     alt="Capa do livro Gênesis e a partícula de Deus">
+
+            </a>
+
+            <h3>Gênesis e a partícula de Deus</h3>
+
+            <a class="buy-link"
+               href="https://www.amazon.com.br/s?k=G%C3%AAnesis+e+a+part%C3%ADcula+de+Deus+Adilson+de+Souza+Filho"
+               target="_blank" rel="noopener">
+                COMPRAR NA AMAZON ↗
+            </a>
+
+        </article>
+
+        <!-- LIVRO 3 -->
+
+        <article class="book">
+
+            <a class="book-link"
+               href="https://www.amazon.com.br/s?k=Esp%C3%ADrito+Santo+carisma+e+poder+Adilson+de+Souza+Filho"
+               target="_blank" rel="noopener">
+
+                <img class="cover-img"
+                     src="assets/3.jpg"
+                     alt="Capa do livro Espírito Santo: carisma e poder">
+
+            </a>
+
+            <h3>Espírito Santo: carisma e poder</h3>
+
+            <a class="buy-link"
+               href="https://www.amazon.com.br/s?k=Esp%C3%ADrito+Santo+carisma+e+poder+Adilson+de+Souza+Filho"
+               target="_blank" rel="noopener">
+                COMPRAR NA AMAZON ↗
+            </a>
+
+        </article>
+
+        <!-- LIVRO 4 -->
+
+        <article class="book">
+
+            <a class="book-link"
+               href="https://www.amazon.com.br/s?k=Educar+sob+a+%C3%B3tica+Crist%C3%A3+Adilson+de+Souza+Filho"
+               target="_blank" rel="noopener">
+
+                <img class="cover-img"
+                     src="assets/4.jpg"
+                     alt="Capa do livro Educar sob a ótica Cristã">
+
+            </a>
+
+            <h3>Educar sob a ótica Cristã</h3>
+
+            <a class="buy-link"
+               href="https://www.amazon.com.br/s?k=Educar+sob+a+%C3%B3tica+Crist%C3%A3+Adilson+de+Souza+Filho"
+               target="_blank" rel="noopener">
+                COMPRAR NA AMAZON ↗
+            </a>
+
+        </article>
+
+        <!-- LIVRO 5 -->
+
+        <article class="book">
+
+            <a class="book-link"
+               href="https://www.amazon.com.br/s?k=G%C3%AAnesis+1-2+mito+ou+saga+Adilson+de+Souza+Filho"
+               target="_blank" rel="noopener">
+
+                <img class="cover-img"
+                     src="assets/5.jpg"
+                     alt="Capa do livro Gênesis 1-2: mito ou saga">
+
+            </a>
+
+            <h3>Gênesis 1-2: mito ou saga</h3>
+
+            <a class="buy-link"
+               href="https://www.amazon.com.br/s?k=G%C3%AAnesis+1-2+mito+ou+saga+Adilson+de+Souza+Filho"
+               target="_blank" rel="noopener">
+                COMPRAR NA AMAZON ↗
+            </a>
+
+        </article>
+
+        <!-- LIVRO 6 -->
+
+        <article class="book">
+
+            <a class="book-link"
+               href="https://www.amazon.com.br/Teologia-Cria%C3%A7%C3%A3o-perspectiva-teologia-Calvino-ebook/dp/B0HDGZFWMP"
+               target="_blank" rel="noopener">
+
+                <img class="cover-img"
+                     src="assets/6.jpg"
+                     alt="Capa do livro A Teologia da Criação sob a perspectiva da teologia de João Calvino e Karl Barth">
+
+            </a>
+
+            <h3>
+                A Teologia da Criação sob a perspectiva
+                da teologia de João Calvino e Karl Barth
+            </h3>
+
+            <a class="buy-link"
+               href="https://www.amazon.com.br/Teologia-Cria%C3%A7%C3%A3o-perspectiva-teologia-Calvino-ebook/dp/B0HDGZFWMP"
+               target="_blank" rel="noopener">
+                COMPRAR NA AMAZON ↗
+            </a>
+
+        </article>
+
+        <!-- LIVRO 7 -->
+
+        <article class="book">
+
+            <a class="book-link"
+               href="https://www.amazon.com.br/onde-vem-Adilson-Souza-Filho-ebook/dp/B0HDBTDL3Q"
+               target="_blank" rel="noopener">
+
+                <img class="cover-img"
+                     src="assets/7.jpg"
+                     alt="Capa do livro De onde vem o mal?">
+
+            </a>
+
+            <h3>De onde vem o mal?</h3>
+
+            <a class="buy-link"
+               href="https://www.amazon.com.br/onde-vem-Adilson-Souza-Filho-ebook/dp/B0HDBTDL3Q"
+               target="_blank" rel="noopener">
+                COMPRAR NA AMAZON ↗
+            </a>
+
+        </article>
+
+        <!-- LIVRO 8 -->
+
+        <article class="book">
+
+            <a class="book-link"
+               href="https://www.amazon.com.br/s?k=Adilson+de+Souza+Filho+G%C3%AAnesis+volume+1"
+               target="_blank" rel="noopener">
+
+                <img class="cover-img"
+                     src="assets/8.jpg"
+                     alt="Capa do livro Gênesis volume 1">
+
+            </a>
+
+            <h3>Gênesis — Volume 1: A Saga da Criação na teologia de Karl Barth</h3>
+
+            <a class="buy-link"
+               href="https://www.amazon.com.br/s?k=Adilson+de+Souza+Filho+G%C3%AAnesis+volume+1"
+               target="_blank" rel="noopener">
+                COMPRAR NA AMAZON ↗
+            </a>
+
+        </article>
+
+        <!-- LIVRO 9 -->
+
+        <article class="book">
+
+            <a class="book-link"
+               href="https://www.amazon.com.br/dp/B0HTXFSK9G"
+               target="_blank" rel="noopener">
+
+                <img class="cover-img"
+                     src="assets/9.jpg"
+                     alt="Capa do livro Gênesis 1-2: É sobre Salvação?">
+
+            </a>
+
+            <h3>Gênesis 1-2: É sobre Salvação? Barth e Ricoeur respondem</h3>
+
+            <a class="buy-link"
+               href="https://www.amazon.com.br/dp/B0HTXFSK9G"
+               target="_blank" rel="noopener">
+                COMPRAR NA AMAZON ↗
+            </a>
+
+        </article>
+
+        <!-- LIVRO 10 -->
+
+        <article class="book">
+
+            <a class="book-link"
+               href="https://www.amazon.com.br/cria%C3%A7%C3%A3o-teologia-filos%C3%B3fico-teol%C3%B3gica-escritos-ebook/dp/B0HTXFSK9G"
+               target="_blank" rel="noopener">
+
+                <img class="cover-img"
+                     src="assets/10.jpg"
+                     alt="Capa do livro Criação: uma teologia filosófico-teológica — Escritos">
+
+            </a>
+
+            <h3>Criação: uma teologia filosófico-teológica — Escritos</h3>
+
+            <a class="buy-link"
+               href="https://www.amazon.com.br/cria%C3%A7%C3%A3o-teologia-filos%C3%B3fico-teol%C3%B3gica-escritos-ebook/dp/B0HTXFSK9G"
+               target="_blank" rel="noopener">
+                COMPRAR NA AMAZON ↗
+            </a>
+
+        </article>
+
+    </div>
+
+    <p style="margin-top:28px">
+
+        <a class="btn"
+           href="https://www.amazon.com.br/s?k=adilson+de+souza+filho"
+           target="_blank" rel="noopener">
+
+            VER TODOS OS LIVROS NA AMAZON
+
+        </a>
+
+    </p>
+
+</section>
+
+<!-- TEMAS E PESQUISAS -->
+
+<div class="band">
+
+<section id="temas">
+
+    <div class="section-kicker">
+        Campos de reflexão
+    </div>
+
+    <h2>Temas e pesquisas</h2>
+
+    <div class="areas">
+
+        <div class="area">
+            <h3>Teologia</h3>
+            <p>
+                Teologia sistemática, teologia reformada,
+                criação e pensamento cristão.
+            </p>
+        </div>
+
+        <div class="area">
+            <h3>Filosofia</h3>
+            <p>
+                Hermenêutica, linguagem e diálogo
+                com a tradição filosófica.
+            </p>
+        </div>
+
+        <div class="area">
+            <h3>Educação</h3>
+            <p>
+                Educação cristã, formação,
+                ensino e práticas educativas.
+            </p>
+        </div>
+
+        <div class="area">
+            <h3>História</h3>
+            <p>
+                História do pensamento cristão
+                e história das ideias.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+<!-- SOBRE O AUTOR -->
+
+<section id="autor" class="about">
+
+    <div>
+
+        <div class="section-kicker">
+            Trajetória intelectual
+        </div>
+
+        <h2>Sobre o autor</h2>
+
+        <p class="intro">
+            Adilson de Souza Filho desenvolve trabalhos
+            e publicações nas áreas de Teologia,
+            Ciências da Religião, História e Filosofia hermenêutica.
+            Sua produção propõe diálogos entre a tradição
+            teológica, a cultura e os desafios contemporâneos.
+        </p>
+
+        <p class="intro">
+            Este espaço reúne suas publicações,
+            pesquisas e conteúdos formativos.
+        </p>
+
+    </div>
+
+    <div class="quote">
+
+        “O conhecimento cresce quando diferentes
+        campos de pensamento entram em diálogo.”
+
+        <small>
+            TEOLOGIA · FILOSOFIA · EDUCAÇÃO
+        </small>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- RODAPÉ -->
+
+<footer>
+
+    © 2026 Adilson de Souza Filho · Site do autor
+
+    <br><br>
+
+    <a href="https://www.amazon.com.br/s?k=adilson+de+souza+filho"
+       target="_blank" rel="noopener">
+        Publicações na Amazon
+    </a>
+
+</footer>
+
+</body>
+</html>
