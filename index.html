@@ -1,115 +1,476 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#14263d">
-  <meta name="description" content="O site de Adilson de Souza Filho está temporariamente em manutenção. Voltaremos em breve.">
-  <title>Em manutenção | Adilson de Souza Filho</title>
+  <meta name="description" content="Site oficial de Adilson de Souza Filho. Livros, artigos, teologia, filosofia e educação.">
+
+  <title>Adilson de Souza Filho | Autor</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#14263d',
+            gold: '#b99a62',
+            paper: '#f7f5f0'
+          },
+          fontFamily: {
+            editorial: ['Georgia', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
-    :root {
-      --navy: #14263d;
-      --gold: #b99a62;
-      --paper: #f7f5f0;
-      --ink: #273344;
-      --muted: #687586;
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { font-family: Georgia, serif; }
+    .gold-line { border-color: #b99a62; }
+    .book-card, .article-card {
+      transition: transform .25s, box-shadow .25s;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 15% 15%, rgba(185,154,98,.13), transparent 28rem),
-        var(--paper);
-      font-family: Georgia, "Times New Roman", serif;
+    .book-card:hover, .article-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px #14263d18;
     }
-    main {
-      width: min(100%, 720px);
-      padding: clamp(32px, 7vw, 68px);
-      text-align: center;
-      background: #fff;
-      border: 1px solid #e7e1d6;
-      border-top: 5px solid var(--gold);
-      box-shadow: 0 22px 70px rgba(20,38,61,.09);
+    .cover {
+      height: 250px;
+      width: 100%;
+      object-fit: contain;
     }
-    .mark {
-      width: 68px;
-      height: 68px;
-      display: grid;
-      place-items: center;
-      margin: 0 auto 28px;
-      border: 1px solid var(--gold);
-      border-radius: 50%;
-      color: var(--gold);
-      font: 30px Georgia, serif;
-    }
-    .eyebrow {
-      color: #987744;
-      font: 11px Arial, sans-serif;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-    }
-    h1 {
-      margin: 16px 0;
-      color: var(--navy);
-      font-size: clamp(2.3rem, 7vw, 4rem);
-      font-weight: normal;
-      line-height: 1.08;
-    }
-    p {
-      max-width: 530px;
-      margin: 0 auto;
-      color: var(--muted);
-      font-size: 1.08rem;
-      line-height: 1.8;
-    }
-    .rule {
-      width: 64px;
-      height: 2px;
-      margin: 30px auto;
-      background: var(--gold);
-    }
-    .signature {
-      color: var(--navy);
-      font-size: 1rem;
-    }
-    .signature small {
-      display: block;
-      margin-top: 7px;
-      color: #987744;
-      font: 10px Arial, sans-serif;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-    footer {
-      margin-top: 34px;
-      color: #8a929c;
-      font: 11px Arial, sans-serif;
-    }
+    .menu-hidden { display: none; }
   </style>
 </head>
-<body>
-  <main>
-    <div class="mark" aria-hidden="true">✦</div>
-    <div class="eyebrow">Adilson de Souza Filho · Autor</div>
-    <h1>Estamos em manutenção.</h1>
-    <p>
-      O site está passando por melhorias para oferecer uma experiência
-      ainda melhor aos visitantes. Estamos trabalhando para voltar em breve
-      com novidades, publicações e conteúdos.
 
-      ----Pedro Manoel
+<body class="bg-paper text-gray-800">
+
+<!-- HEADER -->
+<header class="bg-navy text-white sticky top-0 z-50 border-b-4 gold-line">
+  <div class="max-w-7xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between">
+
+    <a href="#inicio" class="text-lg uppercase tracking-wider">
+      Adilson de Souza Filho
+      <span class="block text-xs text-yellow-200 tracking-widest">
+        Autor · Teologia · Filosofia · Educação
+      </span>
+    </a>
+
+    <button id="menuButton" class="md:hidden border px-3 py-2 rounded">
+      ☰
+    </button>
+
+    <nav id="navigation" class="hidden md:flex gap-7 text-sm">
+      <a href="#inicio" class="hover:text-yellow-300">Início</a>
+      <a href="#livros" class="hover:text-yellow-300">Livros</a>
+      <a href="#artigos" class="hover:text-yellow-300">Artigos</a>
+      <a href="#areas" class="hover:text-yellow-300">Áreas</a>
+      <a href="#autor" class="hover:text-yellow-300">O autor</a>
+    </nav>
+
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="inicio" class="bg-navy text-white">
+  <div class="max-w-7xl mx-auto px-6 py-32">
+
+    <p class="text-gold uppercase tracking-[.25em] text-xs">
+      Pensamento, fé e conhecimento
     </p>
-    <div class="rule"></div>
-    <div class="signature">
-      Agradecemos pela compreensão.
-      <small>Teologia · Filosofia · Educação</small>
+
+    <h1 class="text-5xl md:text-7xl max-w-4xl mt-7 leading-tight">
+      Ideias que provocam diálogo e reflexão.
+    </h1>
+
+    <p class="text-gray-300 text-lg max-w-2xl mt-8">
+      Um espaço dedicado a livros, artigos e estudos nas interfaces
+      entre teologia, filosofia, educação e cultura.
+    </p>
+
+    <div class="flex flex-wrap gap-4 mt-10">
+      <a href="#livros" class="bg-gold text-navy px-7 py-4 text-xs font-bold tracking-widest hover:bg-yellow-300">
+        CONHEÇA OS LIVROS
+      </a>
+
+      <a href="#artigos" class="border border-white px-7 py-4 text-xs font-bold tracking-widest hover:bg-white hover:text-navy">
+        LEIA OS ARTIGOS
+      </a>
     </div>
-    <footer>www.adilsondesouzafilho.com.br</footer>
-  </main>
+
+  </div>
+</section>
+
+<!-- LIVROS -->
+<section id="livros" class="max-w-7xl mx-auto px-6 py-24">
+
+  <p class="text-gold uppercase tracking-widest text-xs">Biblioteca do autor</p>
+
+  <h2 class="text-4xl md:text-5xl text-navy mt-3 mb-5">
+    Livros e publicações
+  </h2>
+
+  <p class="text-gray-500 max-w-2xl mb-12">
+    Conheça as publicações de Adilson de Souza Filho.
+  </p>
+
+  <div id="booksGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-7">
+
+  </div>
+
+  <div class="mt-12">
+    <a href="https://www.amazon.com.br/s?k=adilson+de+souza+filho"
+       target="_blank"
+       rel="noopener"
+       class="inline-block bg-navy text-white px-7 py-4 text-xs font-bold tracking-widest hover:bg-gold hover:text-navy">
+      VER TODOS OS LIVROS NA AMAZON
+    </a>
+  </div>
+
+</section>
+
+<!-- ARTIGOS -->
+<section id="artigos" class="bg-[#eae6dd] py-24">
+
+  <div class="max-w-7xl mx-auto px-6">
+
+    <p class="text-gold uppercase tracking-widest text-xs">Leitura e reflexão</p>
+
+    <h2 class="text-4xl md:text-5xl text-navy mt-3 mb-5">
+      Artigos
+    </h2>
+
+    <p class="text-gray-500 max-w-2xl mb-10">
+      Textos para aprofundar ideias, estabelecer conexões e estimular o diálogo.
+    </p>
+
+    <input
+      id="searchArticles"
+      type="search"
+      placeholder="Pesquisar artigos..."
+      class="w-full max-w-lg p-4 border border-gray-300 mb-10 outline-none focus:border-gold"
+    >
+
+    <div id="articlesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+    </div>
+
+    <p id="noArticles" class="hidden text-gray-500 mt-6">
+      Nenhum artigo encontrado.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- ÁREAS -->
+<section id="areas" class="max-w-7xl mx-auto px-6 py-24">
+
+  <p class="text-gold uppercase tracking-widest text-xs">Campos de reflexão</p>
+
+  <h2 class="text-4xl md:text-5xl text-navy mt-3 mb-12">
+    Temas e pesquisas
+  </h2>
+
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+    <div class="bg-white border-t-4 border-gold p-7 shadow-sm">
+      <h3 class="text-2xl text-navy mb-4">Teologia</h3>
+      <p class="text-gray-500 text-sm">
+        Teologia sistemática, teologia reformada, criação e pensamento cristão.
+      </p>
+    </div>
+
+    <div class="bg-white border-t-4 border-gold p-7 shadow-sm">
+      <h3 class="text-2xl text-navy mb-4">Filosofia</h3>
+      <p class="text-gray-500 text-sm">
+        Hermenêutica, linguagem e diálogo com a tradição filosófica.
+      </p>
+    </div>
+
+    <div class="bg-white border-t-4 border-gold p-7 shadow-sm">
+      <h3 class="text-2xl text-navy mb-4">Educação</h3>
+      <p class="text-gray-500 text-sm">
+        Educação cristã, formação, ensino e práticas educativas.
+      </p>
+    </div>
+
+    <div class="bg-white border-t-4 border-gold p-7 shadow-sm">
+      <h3 class="text-2xl text-navy mb-4">História</h3>
+      <p class="text-gray-500 text-sm">
+        História do pensamento cristão e história das ideias.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- AUTOR -->
+<section id="autor" class="bg-navy text-white py-24">
+
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+
+    <div>
+
+      <p class="text-gold uppercase tracking-widest text-xs">
+        Trajetória intelectual
+      </p>
+
+      <h2 class="text-4xl md:text-5xl mt-4 mb-8">
+        Sobre o autor
+      </h2>
+
+      <p class="text-gray-300 text-lg leading-relaxed mb-6">
+        Adilson de Souza Filho desenvolve trabalhos e publicações
+        nas áreas de Teologia, Ciências da Religião, História e
+        Filosofia hermenêutica.
+      </p>
+
+      <p class="text-gray-300 text-lg leading-relaxed">
+        Sua produção propõe diálogos entre a tradição teológica,
+        a cultura e os desafios contemporâneos.
+      </p>
+
+    </div>
+
+    <div class="border-l-4 border-gold bg-white/5 p-10">
+
+      <p class="text-2xl md:text-3xl leading-relaxed">
+        “O conhecimento cresce quando diferentes campos de
+        pensamento entram em diálogo.”
+      </p>
+
+      <p class="text-gold text-xs tracking-widest mt-8">
+        TEOLOGIA · FILOSOFIA · EDUCAÇÃO
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-[#101f31] text-gray-300 text-center py-12 px-6">
+
+  <p>© 2026 Adilson de Souza Filho · Site do autor</p>
+
+  <a href="https://www.amazon.com.br/s?k=adilson+de+souza+filho"
+     target="_blank"
+     rel="noopener"
+     class="text-gold inline-block mt-4">
+    Publicações na Amazon
+  </a>
+
+  <p class="mt-5">
+    <a href="#inicio" class="text-gold">Voltar ao topo ↑</a>
+  </p>
+
+</footer>
+
+<script>
+
+// MENU MOBILE
+document.getElementById('menuButton').addEventListener('click', () => {
+  document.getElementById('navigation').classList.toggle('hidden');
+});
+
+document.querySelectorAll('#navigation a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navigation').classList.add('hidden');
+  });
+});
+
+// LIVROS
+const books = [
+  {
+    title: 'Interpretar Textos',
+    image: '1.jpg',
+    url: 'https://www.amazon.com.br/interpretar-textos-Adilson-Souza-Filho-ebook/dp/B0HMMGFKM4'
+  },
+  {
+    title: 'Gênesis e a partícula de Deus',
+    image: '2.jpg',
+    url: 'https://www.amazon.com.br/s?k=Gênesis+e+a+partícula+de+Deus+Adilson+de+Souza+Filho'
+  },
+  {
+    title: 'Espírito Santo: carisma e poder',
+    image: '3.jpg',
+    url: 'https://www.amazon.com.br/s?k=Espírito+Santo+carisma+e+poder+Adilson+de+Souza+Filho'
+  },
+  {
+    title: 'Educar sob a ótica Cristã',
+    image: '4.jpg',
+    url: 'https://www.amazon.com.br/s?k=Educar+sob+a+ótica+Cristã+Adilson+de+Souza+Filho'
+  },
+  {
+    title: 'Gênesis 1-2: mito ou saga',
+    image: '5.jpg',
+    url: 'https://www.amazon.com.br/s?k=Gênesis+1-2+mito+ou+saga+Adilson+de+Souza+Filho'
+  },
+  {
+    title: 'A Teologia da Criação sob a perspectiva de João Calvino e Karl Barth',
+    image: '6.jpg',
+    url: 'https://www.amazon.com.br/Teologia-Criação-perspectiva-teologia-Calvino-ebook/dp/B0HDGZFWMP'
+  },
+  {
+    title: 'De onde vem o mal?',
+    image: '7.jpg',
+    url: 'https://www.amazon.com.br/onde-vem-Adilson-Souza-Filho-ebook/dp/B0HDBTDL3Q'
+  },
+  {
+    title: 'Gênesis — Volume 1',
+    image: '8.jpg',
+    url: 'https://www.amazon.com.br/s?k=Adilson+de+Souza+Filho+Gênesis+volume+1'
+  },
+  {
+    title: 'Gênesis 1-2: É sobre Salvação?',
+    image: '9.jpg',
+    url: 'https://www.amazon.com.br/dp/B0HTXFSK9G'
+  },
+  {
+    title: 'Criação: uma teologia filosófico-teológica',
+    image: '10.jpg',
+    url: 'https://www.amazon.com.br/s?k=Criação+teologia+Adilson+de+Souza+Filho'
+  }
+];
+
+const booksGrid = document.getElementById('booksGrid');
+
+books.forEach(book => {
+  const card = document.createElement('article');
+  card.className = 'book-card bg-white border border-gray-200 p-5 flex flex-col';
+
+  const link = document.createElement('a');
+  link.href = book.url;
+  link.target = '_blank';
+  link.rel = 'noopener';
+
+  const img = document.createElement('img');
+  img.src = 'assets/' + book.image;
+  img.alt = 'Capa de ' + book.title;
+  img.className = 'cover mb-5';
+
+  link.appendChild(img);
+
+  const title = document.createElement('h3');
+  title.className = 'text-lg text-navy font-bold mb-6';
+  title.textContent = book.title;
+
+  const buy = document.createElement('a');
+  buy.href = book.url;
+  buy.target = '_blank';
+  buy.rel = 'noopener';
+  buy.className = 'text-gold text-xs font-bold tracking-widest mt-auto';
+  buy.textContent = 'VER NA AMAZON ↗';
+
+  card.append(link, title, buy);
+  booksGrid.appendChild(card);
+});
+
+// ARTIGOS INICIAIS
+const articles = [
+  {
+    category: 'Teologia · Interpretação',
+    title: 'A importância da interpretação na leitura de textos',
+    description: 'Ler não é apenas reconhecer palavras: é procurar compreender sentidos, contextos e relações presentes em um texto.',
+    content: [
+      'A interpretação começa com atenção ao próprio texto. Antes de formular conclusões, é importante observar seu vocabulário, sua organização e o contexto em que foi produzido.',
+      'Na leitura teológica, filosófica ou literária, perguntas bem formuladas ajudam a perceber diferentes camadas de significado.',
+      'Uma leitura cuidadosa também reconhece seus limites e pode ser revista diante de novos elementos.'
+    ]
+  },
+  {
+    category: 'Filosofia · Diálogo',
+    title: 'Filosofia e teologia: possibilidades de diálogo',
+    description: 'Dois campos de reflexão que podem contribuir para debates sobre existência, conhecimento e sentido.',
+    content: [
+      'Filosofia e teologia possuem histórias, perguntas e métodos próprios. O diálogo entre elas não exige que sejam confundidas.',
+      'Questões sobre linguagem, interpretação, ética e existência mostram como diferentes tradições podem se encontrar.',
+      'O confronto respeitoso de ideias permite esclarecer pressupostos e desenvolver argumentos mais consistentes.'
+    ]
+  },
+  {
+    category: 'Educação · Formação',
+    title: 'Educação como formação do pensamento',
+    description: 'O processo educativo pode ir além da transmissão de informações e incentivar autonomia, responsabilidade e pensamento crítico.',
+    content: [
+      'Ensinar envolve criar condições para que o estudante compreenda conceitos, formule perguntas e desenvolva a capacidade de avaliar argumentos.',
+      'Uma educação comprometida com a formação integral valoriza o conhecimento, o diálogo e a responsabilidade.',
+      'Aprender é um processo contínuo de leitura, reflexão, diálogo e revisão das próprias ideias.'
+    ]
+  }
+];
+
+const articlesGrid = document.getElementById('articlesGrid');
+
+function renderArticles(list) {
+  articlesGrid.replaceChildren();
+
+  list.forEach(article => {
+    const card = document.createElement('article');
+    card.className = 'article-card bg-white border border-gray-200 p-7';
+
+    const category = document.createElement('p');
+    category.className = 'text-gold text-xs uppercase tracking-widest';
+    category.textContent = article.category;
+
+    const title = document.createElement('h3');
+    title.className = 'text-2xl text-navy my-4';
+    title.textContent = article.title;
+
+    const description = document.createElement('p');
+    description.className = 'text-gray-500 mb-6';
+    description.textContent = article.description;
+
+    const details = document.createElement('details');
+    details.className = 'border-t pt-5';
+
+    const summary = document.createElement('summary');
+    summary.className = 'text-gold text-xs font-bold tracking-widest cursor-pointer';
+    summary.textContent = 'CONTINUAR LENDO';
+
+    const content = document.createElement('div');
+    content.className = 'text-gray-600 mt-5 space-y-4';
+
+    article.content.forEach(paragraph => {
+      const p = document.createElement('p');
+      p.textContent = paragraph;
+      content.appendChild(p);
+    });
+
+    details.append(summary, content);
+    card.append(category, title, description, details);
+    articlesGrid.appendChild(card);
+  });
+
+  document.getElementById('noArticles').classList.toggle('hidden', list.length !== 0);
+}
+
+renderArticles(articles);
+
+// PESQUISA
+document.getElementById('searchArticles').addEventListener('input', event => {
+  const term = event.target.value.toLocaleLowerCase('pt-BR');
+
+  const filtered = articles.filter(article =>
+    (article.title + ' ' + article.category + ' ' + article.description)
+      .toLocaleLowerCase('pt-BR')
+      .includes(term)
+  );
+
+  renderArticles(filtered);
+});
+
+</script>
+
 </body>
 </html>
+```
