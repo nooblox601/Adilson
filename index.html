@@ -3,12 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <meta name="theme-color" content="#14263d">
-  <meta name="description" content="Site oficial de Adilson de Souza Filho. Livros, artigos, teologia, filosofia e educação.">
+  <meta name="description" content="Site oficial de Adilson de Souza Filho. Livros, artigos e pesquisas em Teologia, Filosofia, Educação e História.">
 
   <title>Adilson de Souza Filho | Autor</title>
 
-  <!-- Tailwind CSS -->
+  <!-- FAVICON -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2314263d'/%3E%3Ctext x='50' y='67' font-size='55' text-anchor='middle' fill='%23b99a62' font-family='Georgia'%3EA%3C/text%3E%3C/svg%3E">
+
+  <!-- TAILWIND -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <script>
@@ -18,215 +23,465 @@
           colors: {
             navy: '#14263d',
             gold: '#b99a62',
-            paper: '#f7f5f0'
+            paper: '#f7f5f0',
+            ink: '#273344'
           },
           fontFamily: {
             editorial: ['Georgia', 'serif']
           }
         }
       }
-    }
+    };
   </script>
 
   <style>
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-    body { font-family: Georgia, serif; }
-    .gold-line { border-color: #b99a62; }
-    .book-card, .article-card {
-      transition: transform .25s, box-shadow .25s;
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
     }
-    .book-card:hover, .article-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 15px 35px #14263d18;
+
+    body {
+      font-family: Georgia, serif;
     }
-    .cover {
-      height: 250px;
+
+    .hero-pattern {
+      background-image:
+        radial-gradient(circle at 80% 20%, #b99a6220, transparent 30%),
+        linear-gradient(120deg, #14263d, #0c1929);
+    }
+
+    .gold-line {
+      background: linear-gradient(90deg, #b99a62, transparent);
+    }
+
+    .book-card,
+    .article-card,
+    .area-card {
+      transition: .25s ease;
+    }
+
+    .book-card:hover,
+    .article-card:hover,
+    .area-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px #14263d12;
+    }
+
+    .book-cover {
       width: 100%;
+      height: 260px;
       object-fit: contain;
+      transition: transform .3s;
     }
-    .menu-hidden { display: none; }
+
+    .book-card:hover .book-cover {
+      transform: scale(1.035);
+    }
+
+    .menu-open {
+      display: flex !important;
+    }
+
+    ::selection {
+      background: #b99a62;
+      color: #14263d;
+    }
   </style>
 </head>
 
-<body class="bg-paper text-gray-800">
+<body class="bg-paper text-ink">
 
+<!-- ================================= -->
 <!-- HEADER -->
-<header class="bg-navy text-white sticky top-0 z-50 border-b-4 gold-line">
-  <div class="max-w-7xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between">
+<!-- ================================= -->
 
-    <a href="#inicio" class="text-lg uppercase tracking-wider">
-      Adilson de Souza Filho
-      <span class="block text-xs text-yellow-200 tracking-widest">
-        Autor · Teologia · Filosofia · Educação
-      </span>
-    </a>
-
-    <button id="menuButton" class="md:hidden border px-3 py-2 rounded">
-      ☰
-    </button>
-
-    <nav id="navigation" class="hidden md:flex gap-7 text-sm">
-      <a href="#inicio" class="hover:text-yellow-300">Início</a>
-      <a href="#livros" class="hover:text-yellow-300">Livros</a>
-      <a href="#artigos" class="hover:text-yellow-300">Artigos</a>
-      <a href="#areas" class="hover:text-yellow-300">Áreas</a>
-      <a href="#autor" class="hover:text-yellow-300">O autor</a>
-    </nav>
-
-  </div>
-</header>
-
-<!-- HERO -->
-<section id="inicio" class="bg-navy text-white">
-  <div class="max-w-7xl mx-auto px-6 py-32">
-
-    <p class="text-gold uppercase tracking-[.25em] text-xs">
-      Pensamento, fé e conhecimento
-    </p>
-
-    <h1 class="text-5xl md:text-7xl max-w-4xl mt-7 leading-tight">
-      Ideias que provocam diálogo e reflexão.
-    </h1>
-
-    <p class="text-gray-300 text-lg max-w-2xl mt-8">
-      Um espaço dedicado a livros, artigos e estudos nas interfaces
-      entre teologia, filosofia, educação e cultura.
-    </p>
-
-    <div class="flex flex-wrap gap-4 mt-10">
-      <a href="#livros" class="bg-gold text-navy px-7 py-4 text-xs font-bold tracking-widest hover:bg-yellow-300">
-        CONHEÇA OS LIVROS
-      </a>
-
-      <a href="#artigos" class="border border-white px-7 py-4 text-xs font-bold tracking-widest hover:bg-white hover:text-navy">
-        LEIA OS ARTIGOS
-      </a>
-    </div>
-
-  </div>
-</section>
-
-<!-- LIVROS -->
-<section id="livros" class="max-w-7xl mx-auto px-6 py-24">
-
-  <p class="text-gold uppercase tracking-widest text-xs">Biblioteca do autor</p>
-
-  <h2 class="text-4xl md:text-5xl text-navy mt-3 mb-5">
-    Livros e publicações
-  </h2>
-
-  <p class="text-gray-500 max-w-2xl mb-12">
-    Conheça as publicações de Adilson de Souza Filho.
-  </p>
-
-  <div id="booksGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-7">
-
-  </div>
-
-  <div class="mt-12">
-    <a href="https://www.amazon.com.br/s?k=adilson+de+souza+filho"
-       target="_blank"
-       rel="noopener"
-       class="inline-block bg-navy text-white px-7 py-4 text-xs font-bold tracking-widest hover:bg-gold hover:text-navy">
-      VER TODOS OS LIVROS NA AMAZON
-    </a>
-  </div>
-
-</section>
-
-<!-- ARTIGOS -->
-<section id="artigos" class="bg-[#eae6dd] py-24">
+<header class="sticky top-0 z-50 bg-navy/95 backdrop-blur-md border-b border-white/10">
 
   <div class="max-w-7xl mx-auto px-6">
 
-    <p class="text-gold uppercase tracking-widest text-xs">Leitura e reflexão</p>
+    <div class="h-20 flex items-center justify-between">
 
-    <h2 class="text-4xl md:text-5xl text-navy mt-3 mb-5">
-      Artigos
-    </h2>
+      <a href="#inicio" class="text-white">
+        <span class="text-lg md:text-xl tracking-wide">
+          Adilson de Souza Filho
+        </span>
 
-    <p class="text-gray-500 max-w-2xl mb-10">
-      Textos para aprofundar ideias, estabelecer conexões e estimular o diálogo.
-    </p>
+        <span class="block text-[10px] uppercase tracking-[.25em] text-gold">
+          Autor e pesquisador
+        </span>
+      </a>
 
-    <input
-      id="searchArticles"
-      type="search"
-      placeholder="Pesquisar artigos..."
-      class="w-full max-w-lg p-4 border border-gray-300 mb-10 outline-none focus:border-gold"
-    >
+      <button id="menuButton"
+        class="md:hidden text-white border border-white/20 px-4 py-2 rounded-lg">
+        ☰
+      </button>
 
-    <div id="articlesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <nav id="navigation"
+        class="hidden md:flex items-center gap-8 text-sm text-gray-300">
+
+        <a href="#inicio" class="hover:text-gold transition">Início</a>
+        <a href="#livros" class="hover:text-gold transition">Livros</a>
+        <a href="#artigos" class="hover:text-gold transition">Artigos</a>
+        <a href="#areas" class="hover:text-gold transition">Áreas</a>
+        <a href="#autor" class="hover:text-gold transition">O autor</a>
+
+      </nav>
 
     </div>
 
-    <p id="noArticles" class="hidden text-gray-500 mt-6">
-      Nenhum artigo encontrado.
-    </p>
+    <nav id="mobileNavigation"
+      class="hidden flex-col gap-5 pb-6 text-gray-300 md:hidden">
+
+      <a href="#inicio">Início</a>
+      <a href="#livros">Livros</a>
+      <a href="#artigos">Artigos</a>
+      <a href="#areas">Áreas</a>
+      <a href="#autor">O autor</a>
+
+    </nav>
+
+  </div>
+
+</header>
+
+
+<!-- ================================= -->
+<!-- HERO -->
+<!-- ================================= -->
+
+<section id="inicio" class="hero-pattern text-white overflow-hidden">
+
+  <div class="max-w-7xl mx-auto px-6 py-28 md:py-40">
+
+    <div class="max-w-4xl">
+
+      <div class="flex items-center gap-4 mb-8">
+
+        <div class="w-12 h-px bg-gold"></div>
+
+        <p class="text-gold uppercase tracking-[.3em] text-xs">
+          Conhecimento e reflexão
+        </p>
+
+      </div>
+
+      <h1 class="text-5xl md:text-7xl lg:text-8xl leading-tight mb-9">
+        Ideias que provocam
+        <span class="text-gold italic">diálogo</span>
+        e reflexão.
+      </h1>
+
+      <p class="text-gray-300 text-lg md:text-xl max-w-2xl leading-relaxed">
+        Um espaço dedicado à produção intelectual, aos livros,
+        aos artigos e ao diálogo entre diferentes campos do conhecimento.
+      </p>
+
+      <div class="flex flex-wrap gap-4 mt-12">
+
+        <a href="#livros"
+          class="bg-gold text-navy px-8 py-4 text-xs font-bold tracking-widest hover:bg-yellow-300 transition">
+          EXPLORAR LIVROS
+        </a>
+
+        <a href="#artigos"
+          class="border border-white/30 px-8 py-4 text-xs font-bold tracking-widest hover:bg-white hover:text-navy transition">
+          LER ARTIGOS
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="mt-24 border-t border-white/10 pt-8 grid grid-cols-2 md:grid-cols-4 gap-8">
+
+      <div>
+        <p class="text-gold text-3xl">01</p>
+        <p class="text-gray-400 text-xs uppercase tracking-widest mt-2">Teologia</p>
+      </div>
+
+      <div>
+        <p class="text-gold text-3xl">02</p>
+        <p class="text-gray-400 text-xs uppercase tracking-widest mt-2">Filosofia</p>
+      </div>
+
+      <div>
+        <p class="text-gold text-3xl">03</p>
+        <p class="text-gray-400 text-xs uppercase tracking-widest mt-2">Educação</p>
+      </div>
+
+      <div>
+        <p class="text-gold text-3xl">04</p>
+        <p class="text-gray-400 text-xs uppercase tracking-widest mt-2">História</p>
+      </div>
+
+    </div>
 
   </div>
 
 </section>
 
-<!-- ÁREAS -->
-<section id="areas" class="max-w-7xl mx-auto px-6 py-24">
 
-  <p class="text-gold uppercase tracking-widest text-xs">Campos de reflexão</p>
+<!-- ================================= -->
+<!-- LIVROS -->
+<!-- ================================= -->
 
-  <h2 class="text-4xl md:text-5xl text-navy mt-3 mb-12">
-    Temas e pesquisas
-  </h2>
+<section id="livros" class="max-w-7xl mx-auto px-6 py-28">
 
-  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-
-    <div class="bg-white border-t-4 border-gold p-7 shadow-sm">
-      <h3 class="text-2xl text-navy mb-4">Teologia</h3>
-      <p class="text-gray-500 text-sm">
-        Teologia sistemática, teologia reformada, criação e pensamento cristão.
-      </p>
-    </div>
-
-    <div class="bg-white border-t-4 border-gold p-7 shadow-sm">
-      <h3 class="text-2xl text-navy mb-4">Filosofia</h3>
-      <p class="text-gray-500 text-sm">
-        Hermenêutica, linguagem e diálogo com a tradição filosófica.
-      </p>
-    </div>
-
-    <div class="bg-white border-t-4 border-gold p-7 shadow-sm">
-      <h3 class="text-2xl text-navy mb-4">Educação</h3>
-      <p class="text-gray-500 text-sm">
-        Educação cristã, formação, ensino e práticas educativas.
-      </p>
-    </div>
-
-    <div class="bg-white border-t-4 border-gold p-7 shadow-sm">
-      <h3 class="text-2xl text-navy mb-4">História</h3>
-      <p class="text-gray-500 text-sm">
-        História do pensamento cristão e história das ideias.
-      </p>
-    </div>
-
-  </div>
-
-</section>
-
-<!-- AUTOR -->
-<section id="autor" class="bg-navy text-white py-24">
-
-  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
 
     <div>
 
-      <p class="text-gold uppercase tracking-widest text-xs">
-        Trajetória intelectual
+      <p class="text-gold text-xs uppercase tracking-[.3em]">
+        Biblioteca
       </p>
 
-      <h2 class="text-4xl md:text-5xl mt-4 mb-8">
-        Sobre o autor
+      <h2 class="text-4xl md:text-6xl text-navy mt-4">
+        Livros e publicações
       </h2>
 
-      <p class="text-gray-300 text-lg leading-relaxed mb-6">
+      <div class="w-24 h-1 gold-line mt-7"></div>
+
+    </div>
+
+    <p class="text-gray-500 max-w-md leading-relaxed">
+      Conheça as publicações e os trabalhos desenvolvidos por
+      Adilson de Souza Filho.
+    </p>
+
+  </div>
+
+  <div id="booksGrid"
+    class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-7">
+
+  </div>
+
+  <div class="text-center mt-16">
+
+    <a href="https://www.amazon.com.br/s?k=adilson+de+souza+filho"
+      target="_blank"
+      rel="noopener"
+      class="inline-block bg-navy text-white px-9 py-5 text-xs font-bold tracking-widest hover:bg-gold hover:text-navy transition">
+
+      VER PUBLICAÇÕES NA AMAZON ↗
+
+    </a>
+
+  </div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- ARTIGOS -->
+<!-- ================================= -->
+
+<section id="artigos" class="bg-white py-28">
+
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="mb-14">
+
+      <p class="text-gold text-xs uppercase tracking-[.3em]">
+        Biblioteca de conhecimento
+      </p>
+
+      <h2 class="text-4xl md:text-6xl text-navy mt-4">
+        Artigos
+      </h2>
+
+      <div class="w-24 h-1 gold-line mt-7"></div>
+
+      <p class="text-gray-500 max-w-2xl mt-8 leading-relaxed">
+        Reflexões, estudos e textos sobre diferentes áreas do conhecimento.
+        Explore os artigos disponíveis.
+      </p>
+
+    </div>
+
+
+    <!-- PESQUISA -->
+
+    <div class="mb-12">
+
+      <div class="relative max-w-2xl">
+
+        <input
+          id="searchArticles"
+          type="search"
+          placeholder="Pesquisar artigos por título ou assunto..."
+          class="w-full bg-paper border border-gray-200 px-6 py-5 outline-none focus:border-gold transition">
+
+        <span class="absolute right-6 top-1/2 -translate-y-1/2 text-gold">
+          ⌕
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <!-- CATEGORIAS -->
+
+    <div id="categoryFilters" class="flex flex-wrap gap-3 mb-12">
+
+      <button data-category="Todos"
+        class="category-button bg-navy text-white px-5 py-3 text-xs uppercase tracking-widest">
+        Todos
+      </button>
+
+      <button data-category="Teologia"
+        class="category-button border border-gray-200 px-5 py-3 text-xs uppercase tracking-widest hover:border-gold">
+        Teologia
+      </button>
+
+      <button data-category="Filosofia"
+        class="category-button border border-gray-200 px-5 py-3 text-xs uppercase tracking-widest hover:border-gold">
+        Filosofia
+      </button>
+
+      <button data-category="Educação"
+        class="category-button border border-gray-200 px-5 py-3 text-xs uppercase tracking-widest hover:border-gold">
+        Educação
+      </button>
+
+      <button data-category="História"
+        class="category-button border border-gray-200 px-5 py-3 text-xs uppercase tracking-widest hover:border-gold">
+        História
+      </button>
+
+    </div>
+
+
+    <!-- LISTA DE ARTIGOS -->
+
+    <div id="articlesGrid"
+      class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+      <p class="text-gray-500">Carregando artigos...</p>
+
+    </div>
+
+    <p id="noArticles" class="hidden text-gray-500 mt-10">
+      Nenhum artigo encontrado.
+    </p>
+
+    <p id="articleError" class="hidden text-red-700 mt-10">
+      Não foi possível carregar os artigos.
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- ÁREAS -->
+<!-- ================================= -->
+
+<section id="areas" class="max-w-7xl mx-auto px-6 py-28">
+
+  <div class="mb-16">
+
+    <p class="text-gold text-xs uppercase tracking-[.3em]">
+      Campos de estudo
+    </p>
+
+    <h2 class="text-4xl md:text-6xl text-navy mt-4">
+      Áreas de atuação
+    </h2>
+
+    <div class="w-24 h-1 gold-line mt-7"></div>
+
+  </div>
+
+
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+    <article class="area-card bg-white p-9 border border-gray-100">
+
+      <span class="text-gold text-4xl">01</span>
+
+      <h3 class="text-2xl text-navy mt-8 mb-5">
+        Teologia
+      </h3>
+
+      <p class="text-gray-500 leading-relaxed text-sm">
+        Estudos teológicos, pensamento cristão, criação e interpretação bíblica.
+      </p>
+
+    </article>
+
+
+    <article class="area-card bg-white p-9 border border-gray-100">
+
+      <span class="text-gold text-4xl">02</span>
+
+      <h3 class="text-2xl text-navy mt-8 mb-5">
+        Filosofia
+      </h3>
+
+      <p class="text-gray-500 leading-relaxed text-sm">
+        Reflexões sobre linguagem, hermenêutica, existência e conhecimento.
+      </p>
+
+    </article>
+
+
+    <article class="area-card bg-white p-9 border border-gray-100">
+
+      <span class="text-gold text-4xl">03</span>
+
+      <h3 class="text-2xl text-navy mt-8 mb-5">
+        Educação
+      </h3>
+
+      <p class="text-gray-500 leading-relaxed text-sm">
+        Formação intelectual, educação cristã e práticas educativas.
+      </p>
+
+    </article>
+
+
+    <article class="area-card bg-white p-9 border border-gray-100">
+
+      <span class="text-gold text-4xl">04</span>
+
+      <h3 class="text-2xl text-navy mt-8 mb-5">
+        História
+      </h3>
+
+      <p class="text-gray-500 leading-relaxed text-sm">
+        História das ideias, tradições intelectuais e pensamento cristão.
+      </p>
+
+    </article>
+
+  </div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- SOBRE O AUTOR -->
+<!-- ================================= -->
+
+<section id="autor" class="bg-navy text-white py-28">
+
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-20 items-center">
+
+    <div>
+
+      <p class="text-gold text-xs uppercase tracking-[.3em]">
+        Conheça o autor
+      </p>
+
+      <h2 class="text-4xl md:text-6xl mt-5 mb-10">
+        Adilson de Souza Filho
+      </h2>
+
+      <div class="w-24 h-1 bg-gold mb-10"></div>
+
+      <p class="text-gray-300 text-lg leading-relaxed mb-7">
         Adilson de Souza Filho desenvolve trabalhos e publicações
         nas áreas de Teologia, Ciências da Religião, História e
         Filosofia hermenêutica.
@@ -239,16 +494,27 @@
 
     </div>
 
-    <div class="border-l-4 border-gold bg-white/5 p-10">
 
-      <p class="text-2xl md:text-3xl leading-relaxed">
-        “O conhecimento cresce quando diferentes campos de
-        pensamento entram em diálogo.”
-      </p>
+    <div class="relative">
 
-      <p class="text-gold text-xs tracking-widest mt-8">
-        TEOLOGIA · FILOSOFIA · EDUCAÇÃO
-      </p>
+      <div class="absolute -inset-4 border border-gold/30"></div>
+
+      <div class="relative bg-white/5 backdrop-blur-sm p-12 md:p-16">
+
+        <span class="text-gold text-6xl">“</span>
+
+        <p class="text-3xl md:text-4xl leading-relaxed italic">
+          O conhecimento é construído por meio da reflexão,
+          da interpretação e do diálogo.
+        </p>
+
+        <div class="w-16 h-px bg-gold mt-10"></div>
+
+        <p class="text-xs uppercase tracking-[.25em] text-gold mt-6">
+          Pensamento e conhecimento
+        </p>
+
+      </div>
 
     </div>
 
@@ -256,217 +522,534 @@
 
 </section>
 
+
+<!-- ================================= -->
 <!-- FOOTER -->
-<footer class="bg-[#101f31] text-gray-300 text-center py-12 px-6">
+<!-- ================================= -->
 
-  <p>© 2026 Adilson de Souza Filho · Site do autor</p>
+<footer class="bg-[#0c1929] text-gray-400">
 
-  <a href="https://www.amazon.com.br/s?k=adilson+de+souza+filho"
-     target="_blank"
-     rel="noopener"
-     class="text-gold inline-block mt-4">
-    Publicações na Amazon
-  </a>
+  <div class="max-w-7xl mx-auto px-6 py-16">
 
-  <p class="mt-5">
-    <a href="#inicio" class="text-gold">Voltar ao topo ↑</a>
-  </p>
+    <div class="grid md:grid-cols-3 gap-12">
+
+      <div>
+
+        <h3 class="text-white text-xl">
+          Adilson de Souza Filho
+        </h3>
+
+        <p class="text-xs uppercase tracking-widest text-gold mt-3">
+          Autor e pesquisador
+        </p>
+
+      </div>
+
+
+      <div>
+
+        <h4 class="text-white uppercase text-xs tracking-widest mb-5">
+          Navegação
+        </h4>
+
+        <div class="flex flex-col gap-3 text-sm">
+
+          <a href="#inicio" class="hover:text-gold">Início</a>
+          <a href="#livros" class="hover:text-gold">Livros</a>
+          <a href="#artigos" class="hover:text-gold">Artigos</a>
+          <a href="#areas" class="hover:text-gold">Áreas</a>
+          <a href="#autor" class="hover:text-gold">O autor</a>
+
+        </div>
+
+      </div>
+
+
+      <div>
+
+        <h4 class="text-white uppercase text-xs tracking-widest mb-5">
+          Publicações
+        </h4>
+
+        <a href="https://www.amazon.com.br/s?k=adilson+de+souza+filho"
+          target="_blank"
+          rel="noopener"
+          class="text-gold hover:text-yellow-300 text-sm">
+          Encontrar livros na Amazon ↗
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <div class="border-t border-white/10 mt-16 pt-8 flex flex-col md:flex-row justify-between gap-4 text-xs">
+
+      <p>
+        © <span id="currentYear"></span> Adilson de Souza Filho.
+        Todos os direitos reservados.
+      </p>
+
+      <a href="#inicio" class="text-gold hover:text-yellow-300">
+        Voltar ao topo ↑
+      </a>
+
+    </div>
+
+  </div>
 
 </footer>
 
+
+<!-- ================================= -->
+<!-- JAVASCRIPT -->
+<!-- ================================= -->
+
 <script>
 
+// =================================
 // MENU MOBILE
-document.getElementById('menuButton').addEventListener('click', () => {
-  document.getElementById('navigation').classList.toggle('hidden');
+// =================================
+
+const menuButton = document.getElementById('menuButton');
+const mobileNavigation = document.getElementById('mobileNavigation');
+
+menuButton.addEventListener('click', () => {
+  mobileNavigation.classList.toggle('menu-open');
 });
 
-document.querySelectorAll('#navigation a').forEach(link => {
+mobileNavigation.querySelectorAll('a').forEach(link => {
   link.addEventListener('click', () => {
-    document.getElementById('navigation').classList.add('hidden');
+    mobileNavigation.classList.remove('menu-open');
   });
 });
 
+document.getElementById('currentYear').textContent =
+  new Date().getFullYear();
+
+
+// =================================
 // LIVROS
+// =================================
+
 const books = [
+
   {
     title: 'Interpretar Textos',
     image: '1.jpg',
     url: 'https://www.amazon.com.br/interpretar-textos-Adilson-Souza-Filho-ebook/dp/B0HMMGFKM4'
   },
+
   {
     title: 'Gênesis e a partícula de Deus',
     image: '2.jpg',
     url: 'https://www.amazon.com.br/s?k=Gênesis+e+a+partícula+de+Deus+Adilson+de+Souza+Filho'
   },
+
   {
     title: 'Espírito Santo: carisma e poder',
     image: '3.jpg',
     url: 'https://www.amazon.com.br/s?k=Espírito+Santo+carisma+e+poder+Adilson+de+Souza+Filho'
   },
+
   {
     title: 'Educar sob a ótica Cristã',
     image: '4.jpg',
     url: 'https://www.amazon.com.br/s?k=Educar+sob+a+ótica+Cristã+Adilson+de+Souza+Filho'
   },
+
   {
     title: 'Gênesis 1-2: mito ou saga',
     image: '5.jpg',
     url: 'https://www.amazon.com.br/s?k=Gênesis+1-2+mito+ou+saga+Adilson+de+Souza+Filho'
   },
+
   {
     title: 'A Teologia da Criação sob a perspectiva de João Calvino e Karl Barth',
     image: '6.jpg',
-    url: 'https://www.amazon.com.br/Teologia-Criação-perspectiva-teologia-Calvino-ebook/dp/B0HDGZFWMP'
+    url: 'https://www.amazon.com.br/Teologia-Cria%C3%A7%C3%A3o-perspectiva-teologia-Calvino-ebook/dp/B0HDGZFWMP'
   },
+
   {
     title: 'De onde vem o mal?',
     image: '7.jpg',
     url: 'https://www.amazon.com.br/onde-vem-Adilson-Souza-Filho-ebook/dp/B0HDBTDL3Q'
   },
+
   {
     title: 'Gênesis — Volume 1',
     image: '8.jpg',
     url: 'https://www.amazon.com.br/s?k=Adilson+de+Souza+Filho+Gênesis+volume+1'
   },
+
   {
     title: 'Gênesis 1-2: É sobre Salvação?',
     image: '9.jpg',
     url: 'https://www.amazon.com.br/dp/B0HTXFSK9G'
   },
+
   {
     title: 'Criação: uma teologia filosófico-teológica',
     image: '10.jpg',
     url: 'https://www.amazon.com.br/s?k=Criação+teologia+Adilson+de+Souza+Filho'
   }
+
 ];
+
 
 const booksGrid = document.getElementById('booksGrid');
 
 books.forEach(book => {
-  const card = document.createElement('article');
-  card.className = 'book-card bg-white border border-gray-200 p-5 flex flex-col';
 
-  const link = document.createElement('a');
-  link.href = book.url;
-  link.target = '_blank';
-  link.rel = 'noopener';
+  const card = document.createElement('article');
+
+  card.className =
+    'book-card bg-white border border-gray-100 p-5 flex flex-col';
+
+  const imageLink = document.createElement('a');
+  imageLink.href = book.url;
+  imageLink.target = '_blank';
+  imageLink.rel = 'noopener';
 
   const img = document.createElement('img');
+
   img.src = 'assets/' + book.image;
   img.alt = 'Capa de ' + book.title;
-  img.className = 'cover mb-5';
+  img.loading = 'lazy';
 
-  link.appendChild(img);
+  img.className = 'book-cover mb-6';
+
+  imageLink.appendChild(img);
 
   const title = document.createElement('h3');
-  title.className = 'text-lg text-navy font-bold mb-6';
+
+  title.className =
+    'text-lg text-navy leading-relaxed mb-6';
+
   title.textContent = book.title;
 
-  const buy = document.createElement('a');
-  buy.href = book.url;
-  buy.target = '_blank';
-  buy.rel = 'noopener';
-  buy.className = 'text-gold text-xs font-bold tracking-widest mt-auto';
-  buy.textContent = 'VER NA AMAZON ↗';
+  const button = document.createElement('a');
 
-  card.append(link, title, buy);
+  button.href = book.url;
+  button.target = '_blank';
+  button.rel = 'noopener';
+
+  button.className =
+    'mt-auto border-t border-gray-100 pt-5 text-gold text-xs font-bold tracking-widest hover:text-navy';
+
+  button.textContent = 'VER PUBLICAÇÃO ↗';
+
+  card.append(imageLink, title, button);
+
   booksGrid.appendChild(card);
+
 });
 
-// ARTIGOS INICIAIS
-const articles = [
-  {
-    category: 'Teologia · Interpretação',
-    title: 'A importância da interpretação na leitura de textos',
-    description: 'Ler não é apenas reconhecer palavras: é procurar compreender sentidos, contextos e relações presentes em um texto.',
-    content: [
-      'A interpretação começa com atenção ao próprio texto. Antes de formular conclusões, é importante observar seu vocabulário, sua organização e o contexto em que foi produzido.',
-      'Na leitura teológica, filosófica ou literária, perguntas bem formuladas ajudam a perceber diferentes camadas de significado.',
-      'Uma leitura cuidadosa também reconhece seus limites e pode ser revista diante de novos elementos.'
-    ]
-  },
-  {
-    category: 'Filosofia · Diálogo',
-    title: 'Filosofia e teologia: possibilidades de diálogo',
-    description: 'Dois campos de reflexão que podem contribuir para debates sobre existência, conhecimento e sentido.',
-    content: [
-      'Filosofia e teologia possuem histórias, perguntas e métodos próprios. O diálogo entre elas não exige que sejam confundidas.',
-      'Questões sobre linguagem, interpretação, ética e existência mostram como diferentes tradições podem se encontrar.',
-      'O confronto respeitoso de ideias permite esclarecer pressupostos e desenvolver argumentos mais consistentes.'
-    ]
-  },
-  {
-    category: 'Educação · Formação',
-    title: 'Educação como formação do pensamento',
-    description: 'O processo educativo pode ir além da transmissão de informações e incentivar autonomia, responsabilidade e pensamento crítico.',
-    content: [
-      'Ensinar envolve criar condições para que o estudante compreenda conceitos, formule perguntas e desenvolva a capacidade de avaliar argumentos.',
-      'Uma educação comprometida com a formação integral valoriza o conhecimento, o diálogo e a responsabilidade.',
-      'Aprender é um processo contínuo de leitura, reflexão, diálogo e revisão das próprias ideias.'
-    ]
-  }
-];
+
+// =================================
+// SISTEMA DE ARTIGOS TXT
+// =================================
 
 const articlesGrid = document.getElementById('articlesGrid');
+const searchArticles = document.getElementById('searchArticles');
+const noArticles = document.getElementById('noArticles');
+const articleError = document.getElementById('articleError');
+
+let articles = [];
+let selectedCategory = 'Todos';
+
+
+// Lê os metadados do TXT.
+
+function parseArticle(text) {
+
+  const lines = text.split(/\r?\n/);
+
+  function getField(name) {
+
+    const line = lines.find(line =>
+      line.toUpperCase().startsWith(name + ':')
+    );
+
+    return line
+      ? line.substring(name.length + 1).trim()
+      : '';
+
+  }
+
+  const contentStart = lines.findIndex(line =>
+    line.trim() === ''
+  );
+
+  return {
+
+    title: getField('TITULO'),
+    category: getField('CATEGORIA') || 'Geral',
+    description: getField('DESCRICAO'),
+
+    content: contentStart >= 0
+      ? lines.slice(contentStart + 1).join('\n').trim()
+      : ''
+
+  };
+
+}
+
+
+// Carrega o catálogo JSON e depois os TXT.
+
+async function loadArticles() {
+
+  articlesGrid.innerHTML =
+    '<p class="text-gray-500">Carregando artigos...</p>';
+
+  try {
+
+    const response = await fetch('artigos/index.json');
+
+    if (!response.ok) {
+      throw new Error('Não foi possível carregar artigos/index.json');
+    }
+
+    const files = await response.json();
+
+    if (!Array.isArray(files)) {
+      throw new Error('O catálogo de artigos precisa ser uma lista JSON.');
+    }
+
+    const results = await Promise.all(
+
+      files.map(async file => {
+
+        try {
+
+          const response = await fetch('artigos/' + encodeURIComponent(file));
+
+          if (!response.ok) {
+            console.warn('Arquivo não encontrado:', file);
+            return null;
+          }
+
+          const text = await response.text();
+
+          return parseArticle(text);
+
+        } catch (error) {
+
+          console.error('Erro no artigo:', file, error);
+          return null;
+
+        }
+
+      })
+
+    );
+
+    articles = results.filter(article =>
+      article && article.title
+    );
+
+    updateCategoryButtons();
+    filterArticles();
+
+    if (articles.length === 0) {
+      articleError.classList.remove('hidden');
+      articleError.textContent =
+        'Nenhum artigo válido foi encontrado. Verifique os arquivos TXT.';
+    }
+
+  } catch (error) {
+
+    console.error(error);
+
+    articlesGrid.replaceChildren();
+
+    articleError.classList.remove('hidden');
+
+    articleError.textContent =
+      'Erro ao carregar os artigos. Verifique se artigos/index.json existe e está publicado.';
+
+  }
+
+}
+
+
+// Renderiza os artigos.
 
 function renderArticles(list) {
+
   articlesGrid.replaceChildren();
 
   list.forEach(article => {
+
     const card = document.createElement('article');
-    card.className = 'article-card bg-white border border-gray-200 p-7';
+
+    card.className =
+      'article-card bg-paper border border-gray-100 p-8 flex flex-col';
 
     const category = document.createElement('p');
-    category.className = 'text-gold text-xs uppercase tracking-widest';
+
+    category.className =
+      'text-gold uppercase text-xs tracking-widest';
+
     category.textContent = article.category;
 
+
     const title = document.createElement('h3');
-    title.className = 'text-2xl text-navy my-4';
+
+    title.className =
+      'text-2xl text-navy leading-snug mt-5 mb-5';
+
     title.textContent = article.title;
 
+
     const description = document.createElement('p');
-    description.className = 'text-gray-500 mb-6';
+
+    description.className =
+      'text-gray-500 text-sm leading-relaxed mb-8';
+
     description.textContent = article.description;
 
+
     const details = document.createElement('details');
-    details.className = 'border-t pt-5';
+
+    details.className = 'mt-auto border-t border-gray-200 pt-6';
+
 
     const summary = document.createElement('summary');
-    summary.className = 'text-gold text-xs font-bold tracking-widest cursor-pointer';
-    summary.textContent = 'CONTINUAR LENDO';
+
+    summary.className =
+      'cursor-pointer text-gold uppercase text-xs tracking-widest font-bold';
+
+    summary.textContent = 'LER ARTIGO COMPLETO +';
+
 
     const content = document.createElement('div');
-    content.className = 'text-gray-600 mt-5 space-y-4';
 
-    article.content.forEach(paragraph => {
+    content.className =
+      'mt-7 text-gray-600 leading-relaxed text-sm space-y-5';
+
+
+    article.content.split(/\n\s*\n/).forEach(paragraph => {
+
+      if (!paragraph.trim()) return;
+
       const p = document.createElement('p');
-      p.textContent = paragraph;
+
+      p.textContent = paragraph.trim();
+
       content.appendChild(p);
+
     });
 
+
     details.append(summary, content);
+
     card.append(category, title, description, details);
+
     articlesGrid.appendChild(card);
+
   });
 
-  document.getElementById('noArticles').classList.toggle('hidden', list.length !== 0);
+
+  noArticles.classList.toggle('hidden', list.length !== 0);
+
 }
 
-renderArticles(articles);
 
-// PESQUISA
-document.getElementById('searchArticles').addEventListener('input', event => {
-  const term = event.target.value.toLocaleLowerCase('pt-BR');
+// Atualiza os filtros de categoria automaticamente.
 
-  const filtered = articles.filter(article =>
-    (article.title + ' ' + article.category + ' ' + article.description)
-      .toLocaleLowerCase('pt-BR')
-      .includes(term)
-  );
+function updateCategoryButtons() {
+
+  const container = document.getElementById('categoryFilters');
+
+  const categories = [
+    'Todos',
+    ...new Set(articles.map(article => article.category))
+  ];
+
+  container.replaceChildren();
+
+  categories.forEach(category => {
+
+    const button = document.createElement('button');
+
+    button.textContent = category;
+
+    button.dataset.category = category;
+
+    button.className =
+      'category-button border border-gray-200 px-5 py-3 text-xs uppercase tracking-widest transition hover:border-gold';
+
+    button.addEventListener('click', () => {
+
+      selectedCategory = category;
+
+      updateActiveCategory();
+
+      filterArticles();
+
+    });
+
+    container.appendChild(button);
+
+  });
+
+  updateActiveCategory();
+
+}
+
+
+// Destaca o filtro selecionado.
+
+function updateActiveCategory() {
+
+  document.querySelectorAll('.category-button').forEach(button => {
+
+    const active = button.dataset.category === selectedCategory;
+
+    button.classList.toggle('bg-navy', active);
+    button.classList.toggle('text-white', active);
+
+  });
+
+}
+
+
+// Pesquisa e filtragem.
+
+function filterArticles() {
+
+  const term = searchArticles.value.toLocaleLowerCase('pt-BR');
+
+  const filtered = articles.filter(article => {
+
+    const matchesCategory =
+      selectedCategory === 'Todos' ||
+      article.category === selectedCategory;
+
+    const text = [
+      article.title,
+      article.category,
+      article.description,
+      article.content
+    ].join(' ').toLocaleLowerCase('pt-BR');
+
+    return matchesCategory && text.includes(term);
+
+  });
 
   renderArticles(filtered);
-});
+
+}
+
+
+searchArticles.addEventListener('input', filterArticles);
+
+
+// INICIALIZAÇÃO
+
+loadArticles();
 
 </script>
 
