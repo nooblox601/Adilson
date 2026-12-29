@@ -1,1179 +1,1354 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Site oficial de Adilson de Souza Filho. Livros, artigos e reflexões sobre teologia, filosofia e educação.">
+<meta name="author" content="Adilson de Souza Filho">
+<meta name="theme-color" content="#14263d">
+
+<title>Adilson de Souza Filho | Autor</title>
+
+<style>
+:root {
+    --navy: #14263d;
+    --gold: #b99a62;
+    --ink: #273344;
+    --muted: #687586;
+    --paper: #f7f5f0;
+    --white: #ffffff;
+    --line: #e7e1d6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+    overflow-x: hidden;
+}
+
+body {
+    margin: 0;
+    width: 100%;
+    overflow-x: hidden;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.7;
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+header {
+    background: var(--navy);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--gold);
+}
+
+.wrap {
+    max-width: 1160px;
+    width: 100%;
+    margin: auto;
+}
+
+.nav {
+    padding: 15px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand {
+    font-size: 1.08rem;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: white;
+}
+
+.brand small {
+    display: block;
+    color: #d6c39f;
+    font: 10px Arial, sans-serif;
+    letter-spacing: .18em;
+    margin-top: 4px;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font: 12px Arial, sans-serif;
+}
+
+nav a:hover {
+    color: #e4c98f;
+}
+
+.menu {
+    display: none;
+    background: none;
+    border: 1px solid #8995a3;
+    color: white;
+    padding: 7px 10px;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.hero {
+    background:
+        linear-gradient(115deg, rgba(15,34,56,.98), rgba(27,49,72,.9)),
+        radial-gradient(circle at 80% 30%, #6b6b62, transparent 45%);
+    color: white;
+    padding: 105px 24px 110px;
+}
+
+.eyebrow,
+.kicker {
+    font: 11px Arial, sans-serif;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: #c5a66c;
+}
+
+h1 {
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    line-height: 1.05;
+    font-weight: normal;
+    max-width: 800px;
+    margin: 18px 0;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: #e2e7ec;
+    max-width: 680px;
+}
+
+.button {
+    display: inline-block;
+    margin: 20px 10px 0 0;
+    padding: 13px 21px;
+    background: var(--gold);
+    color: var(--navy);
+    text-decoration: none;
+    font: bold 11px Arial, sans-serif;
+    letter-spacing: .08em;
+    border: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: #d2b77f;
+}
+
+.button.secondary {
+    background: transparent;
+    color: white;
+    border: 1px solid #c3ccd5;
+}
+
+section {
+    max-width: 1160px;
+    margin: auto;
+    padding: 76px 24px;
+}
+
+.section-head {
+    max-width: 760px;
+    margin-bottom: 32px;
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: normal;
+    color: var(--navy);
+    line-height: 1.15;
+    margin: 8px 0 18px;
+}
+
+.intro {
+    max-width: 760px;
+    color: var(--muted);
+    font-size: 1.08rem;
+}
+
+/* LIVROS */
+
+.books {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.book {
+    background: white;
+    border: 1px solid var(--line);
+    padding: 18px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 24px #172b3b0b;
+    transition: .25s;
+}
+
+.book:hover,
+.article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px #172b3b16;
+}
+
+.cover {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    display: block;
+    background: white;
+    margin-bottom: 17px;
+}
+
+.book h3 {
+    font-size: 1.05rem;
+    line-height: 1.3;
+    color: var(--navy);
+    margin: 0 0 18px;
+    overflow-wrap: anywhere;
+}
+
+.buy {
+    margin-top: auto;
+    color: #8a6d3b;
+    font: bold 11px Arial, sans-serif;
+    text-decoration: none;
+    letter-spacing: .06em;
+}
+
+/* ARTIGOS */
+
+.band {
+    background: #eae6dd;
+}
+
+.band section {
+    padding-top: 65px;
+    padding-bottom: 65px;
+}
+
+.articles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.article {
+    background: white;
+    border: 1px solid var(--line);
+    padding: 26px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 24px #172b3b0b;
+    transition: .25s;
+}
+
+.article .category {
+    font: 10px Arial, sans-serif;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #987744;
+}
+
+.article h3 {
+    font-size: 1.35rem;
+    line-height: 1.3;
+    color: var(--navy);
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.article p {
+    color: var(--muted);
+    font-size: .98rem;
+}
+
+.read-button {
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 12px 0 0;
+    background: none;
+    border: none;
+    border-top: 1px solid var(--line);
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    color: #8a6d3b;
+    font: bold 11px Arial, sans-serif;
+    letter-spacing: .06em;
+}
+
+.read-button:hover {
+    color: var(--navy);
+}
+
+.empty-articles {
+    grid-column: 1 / -1;
+    padding: 30px;
+    background: white;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* ÁREAS */
+
+.areas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.area {
+    padding: 23px;
+    background: white;
+    border-top: 3px solid var(--gold);
+    min-width: 0;
+}
+
+.area h3 {
+    color: var(--navy);
+    margin: 0 0 8px;
+}
+
+.area p {
+    font: 14px/1.6 Arial, sans-serif;
+    color: var(--muted);
+    margin: 0;
+}
+
+/* AUTOR */
+
+.about {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.quote {
+    padding: 35px;
+    background: var(--navy);
+    color: white;
+    font-size: 1.45rem;
+    line-height: 1.4;
+    border-left: 5px solid var(--gold);
+}
+
+.quote small {
+    display: block;
+    margin-top: 18px;
+    font: 10px Arial, sans-serif;
+    color: #d6c39f;
+    letter-spacing: .12em;
+}
+
+/* RODAPÉ */
+
+footer {
+    background: #101f31;
+    color: #d9e0e7;
+    padding: 35px 24px;
+    text-align: center;
+    font: 12px Arial, sans-serif;
+}
+
+footer a {
+    color: #e2c78d;
+    text-decoration: none;
+}
+
+.backtop {
+    display: inline-block;
+    margin-top: 15px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 950px) {
+    .books {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .articles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .areas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .nav {
+        flex-wrap: wrap;
+        padding: 13px 18px;
+    }
+
+    .brand {
+        font-size: 15px;
+    }
+
+    .menu {
+        display: block;
+        margin-left: auto;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 13px;
+        padding: 12px 0;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    nav a {
+        padding: 5px 0;
+    }
+
+    .hero {
+        padding: 75px 20px;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.2rem, 9vw, 3.5rem);
+        overflow-wrap: anywhere;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    section {
+        padding: 55px 18px;
+    }
+
+    .band section {
+        padding-top: 55px;
+        padding-bottom: 55px;
+    }
+
+    .books {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .book {
+        padding: 12px;
+    }
+
+    .cover {
+        height: 190px;
+    }
+
+    .book h3 {
+        font-size: 14px;
+    }
+
+    .articles {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .article {
+        padding: 22px;
+    }
+
+    .article h3 {
+        font-size: 21px;
+    }
+
+    .areas {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+
+    .quote {
+        padding: 26px;
+        font-size: 1.25rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .books {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cover {
+        height: 260px;
+    }
+
+    .hero .button {
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin-right: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="nav wrap">
+
+        <a class="brand" href="#inicio">
+            Adilson de Souza Filho
+            <small>Autor · Teologia · Filosofia · Educação</small>
+        </a>
+
+        <button class="menu"
+                aria-label="Abrir menu"
+                aria-expanded="false"
+                onclick="toggleMenu(this)">
+            ☰
+        </button>
+
+        <nav id="navigation">
+            <a href="#inicio">Início</a>
+            <a href="#livros">Livros</a>
+            <a href="#artigos">Artigos</a>
+            <a href="#temas">Áreas</a>
+            <a href="#autor">O autor</a>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+    <!-- INÍCIO -->
+
+    <div class="hero" id="inicio">
+        <div class="wrap">
+
+            <div class="eyebrow">
+                Pensamento, fé e conhecimento
+            </div>
+
+            <h1>Ideias que provocam diálogo e reflexão.</h1>
+
+            <p>
+                Um espaço dedicado a livros, artigos e estudos nas
+                interfaces entre teologia, filosofia, educação e cultura.
+            </p>
+
+            <a class="button" href="#livros">
+                CONHEÇA AS PUBLICAÇÕES
+            </a>
+
+            <a class="button secondary" href="#artigos">
+                LEIA OS ARTIGOS
+            </a>
+
+        </div>
+    </div>
+
+    <!-- LIVROS -->
+
+    <section id="livros">
+
+        <div class="section-head">
+
+            <div class="kicker">Biblioteca do autor</div>
+
+            <h2>Livros e publicações</h2>
+
+            <p class="intro">
+                Conheça as publicações de Adilson de Souza Filho.
+            </p>
+
+        </div>
+
+        <div class="books" id="booksGrid"></div>
+
+        <p style="margin-top:28px">
+            <a class="button"
+               href="https://www.amazon.com.br/s?k=adilson+de+souza+filho"
+               target="_blank"
+               rel="noopener">
+                VER TODOS OS LIVROS NA AMAZON
+            </a>
+        </p>
+
+    </section>
+
+    <!-- ARTIGOS -->
+
+    <div class="band">
+
+        <section id="artigos">
+
+            <div class="section-head">
+
+                <div class="kicker">Leitura e reflexão</div>
+
+                <h2>Artigos</h2>
+
+                <p class="intro">
+                    Textos para aprofundar ideias, estabelecer conexões
+                    e estimular o diálogo.
+                </p>
+
+            </div>
+
+            <div class="articles" id="articlesGrid">
+
+                <div class="empty-articles">
+                    Carregando artigos...
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- TEMAS -->
+
+    <div class="band" id="temas">
+
+        <section>
+
+            <div class="kicker">Campos de reflexão</div>
+
+            <h2>Temas e pesquisas</h2>
+
+            <div class="areas">
+
+                <div class="area">
+                    <h3>Teologia</h3>
+                    <p>
+                        Teologia sistemática, teologia reformada,
+                        criação e pensamento cristão.
+                    </p>
+                </div>
+
+                <div class="area">
+                    <h3>Filosofia</h3>
+                    <p>
+                        Hermenêutica, linguagem e diálogo
+                        com a tradição filosófica.
+                    </p>
+                </div>
+
+                <div class="area">
+                    <h3>Educação</h3>
+                    <p>
+                        Educação cristã, formação,
+                        ensino e práticas educativas.
+                    </p>
+                </div>
+
+                <div class="area">
+                    <h3>História</h3>
+                    <p>
+                        História do pensamento cristão
+                        e história das ideias.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- SOBRE O AUTOR -->
+
+    <section id="autor" class="about">
+
+        <div>
+
+            <div class="kicker">Trajetória intelectual</div>
+
+            <h2>Sobre o autor</h2>
+
+            <p class="intro">
+                Adilson de Souza Filho desenvolve trabalhos e publicações
+                nas áreas de Teologia, Ciências da Religião, História
+                e Filosofia hermenêutica. Sua produção propõe diálogos
+                entre a tradição teológica, a cultura e os desafios
+                contemporâneos.
+            </p>
+
+            <p class="intro">
+                Este espaço reúne suas publicações, artigos,
+                pesquisas e conteúdos formativos.
+            </p>
+
+        </div>
+
+        <div class="quote">
+
+            “O conhecimento cresce quando diferentes campos
+            de pensamento entram em diálogo.”
+
+            <small>TEOLOGIA · FILOSOFIA · EDUCAÇÃO</small>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- RODAPÉ -->
+
+<footer>
+
+    © <span id="year"></span> Adilson de Souza Filho · Site do autor
+
+    <br><br>
+
+    <a href="https://www.amazon.com.br/s?k=adilson+de+souza+filho"
+       target="_blank"
+       rel="noopener">
+        Publicações na Amazon
+    </a>
+
+    <br>
+
+    <a class="backtop" href="#inicio">
+        Voltar ao topo ↑
+    </a>
+
+</footer>
+
+<script>
+/* MENU MOBILE */
+
+function toggleMenu(button) {
+    const nav = document.getElementById("navigation");
+    const opened = nav.classList.toggle("open");
+
+    button.setAttribute("aria-expanded", opened);
+}
+
+document.querySelectorAll("#navigation a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navigation").classList.remove("open");
+
+        document.querySelector(".menu")
+            .setAttribute("aria-expanded", "false");
+    });
+});
+
+/* ANO AUTOMÁTICO */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+/* LIVROS */
+
+const books = [
+    "Interpretar Textos",
+    "Gênesis e a partícula de Deus",
+    "Espírito Santo: carisma e poder",
+    "Educar sob a ótica Cristã",
+    "Gênesis 1-2: mito ou saga",
+    "A Teologia da Criação sob a perspectiva da teologia de João Calvino e Karl Barth",
+    "De onde vem o mal?",
+    "Gênesis — Volume 1: A Saga da Criação na teologia de Karl Barth",
+    "Gênesis 1-2: É sobre Salvação? Barth e Ricoeur respondem",
+    "Criação: uma teologia filosófico-teológica — Escritos"
+];
+
+const booksGrid = document.getElementById("booksGrid");
+
+books.forEach((title, index) => {
+
+    const number = index + 1;
+
+    const amazonURL =
+        "https://www.amazon.com.br/s?" +
+        "k=" + encodeURIComponent(title + " Adilson de Souza Filho");
+
+    const card = document.createElement("article");
+    card.className = "book";
+
+    const coverLink = document.createElement("a");
+    coverLink.href = amazonURL;
+    coverLink.target = "_blank";
+    coverLink.rel = "noopener";
+
+    const cover = document.createElement("img");
+    cover.className = "cover";
+    cover.src = `assets/${number}.jpg`;
+    cover.alt = `Capa de ${title}`;
+    cover.loading = "lazy";
+
+    cover.onerror = () => {
+        cover.style.display = "none";
+    };
+
+    coverLink.appendChild(cover);
+
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+
+    const buy = document.createElement("a");
+    buy.className = "buy";
+    buy.href = amazonURL;
+    buy.target = "_blank";
+    buy.rel = "noopener";
+    buy.textContent = "VER NA AMAZON ↗";
+
+    card.append(coverLink, heading, buy);
+    booksGrid.appendChild(card);
+
+});
+
+/* SEGURANÇA: ESCAPAR HTML */
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+/* LEITURA DOS ARQUIVOS TXT */
+
+function parseArticle(filename, rawText) {
+
+    let title = filename
+        .replace(/\.txt$/i, "")
+        .replace(/[_-]+/g, " ")
+        .trim();
+
+    let category = "Geral";
+    let description = "";
+    let content = rawText.trim();
+
+    const lines = content.split(/\r?\n/);
+
+    let metadataFound = false;
+    let contentStart = 0;
+
+    for (let i = 0; i < lines.length; i++) {
+
+        const line = lines[i].trim();
+
+        if (/^TITULO:/i.test(line)) {
+            title = line.replace(/^TITULO:/i, "").trim();
+            metadataFound = true;
+            contentStart = i + 1;
+        }
+
+        else if (/^CATEGORIA:/i.test(line)) {
+            category = line.replace(/^CATEGORIA:/i, "").trim();
+            metadataFound = true;
+            contentStart = i + 1;
+        }
+
+        else if (/^DESCRICAO:/i.test(line)) {
+            description = line.replace(/^DESCRICAO:/i, "").trim();
+            metadataFound = true;
+            contentStart = i + 1;
+        }
+
+        else if (metadataFound && line === "") {
+            contentStart = i + 1;
+            break;
+        }
+
+        else if (metadataFound) {
+            contentStart = i;
+            break;
+        }
+    }
+
+    if (metadataFound) {
+        content = lines.slice(contentStart).join("\n").trim();
+    }
+
+    if (!description) {
+        description = content
+            .replace(/\s+/g, " ")
+            .slice(0, 180);
+
+        if (content.length > 180) {
+            description += "...";
+        }
+    }
+
+    return {
+        title,
+        category: category || "Geral",
+        description,
+        content
+    };
+}
+
+/* ABRIR ARTIGO EM NOVA ABA */
+
+function openArticle(article) {
+
+    const articleWindow = window.open("about:blank", "_blank");
+
+    if (!articleWindow) {
+        alert("Permita a abertura de novas abas para ler o artigo.");
+        return;
+    }
+
+    const safeTitle = escapeHTML(article.title);
+    const safeCategory = escapeHTML(article.category);
+    const safeContent = escapeHTML(article.content);
+
+    const documentContent = `
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Site oficial de Adilson de Souza Filho. Publicações, artigos, teologia, filosofia e educação.">
-    <meta name="author" content="Adilson de Souza Filho">
+<meta charset="UTF-8">
 
-    <title>Adilson de Souza Filho | Autor</title>
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
 
-    <link rel="icon" href="assets/favicon.ico">
+<meta name="theme-color" content="#14263d">
 
-    <script src="https://cdn.tailwindcss.com"></script>
+<title>${safeTitle} | Adilson de Souza Filho</title>
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        navy: "#14263d",
-                        gold: "#b99a62",
-                        ink: "#273344",
-                        muted: "#687586",
-                        paper: "#f7f5f0"
-                    },
-                    fontFamily: {
-                        serif: ["Georgia", "serif"],
-                        sans: ["Arial", "sans-serif"]
-                    }
-                }
-            }
-        };
-    </script>
+<style>
 
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
+:root {
+    --navy: #14263d;
+    --gold: #b99a62;
+    --ink: #273344;
+    --muted: #687586;
+    --paper: #f7f5f0;
+}
 
-        body {
-            background: #f7f5f0;
-            color: #273344;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        .gold-line {
-            width: 55px;
-            height: 3px;
-            background: #b99a62;
-        }
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
 
-        .hero {
-            background: linear-gradient(
-                90deg,
-                rgba(20, 38, 61, .98),
-                rgba(20, 38, 61, .86)
-            );
-        }
+body {
+    margin: 0;
+    width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.8;
+}
 
-        .book-card,
-        .article-card {
-            transition: transform .25s ease, box-shadow .25s ease;
-        }
+header {
+    background: var(--navy);
+    color: white;
+    border-bottom: 3px solid var(--gold);
+    padding: 20px;
+}
 
-        .book-card:hover,
-        .article-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 35px rgba(20, 38, 61, .10);
-        }
+.header-inner {
+    max-width: 900px;
+    margin: auto;
+}
 
-        .book-cover {
-            aspect-ratio: 3 / 4;
-            object-fit: cover;
-        }
+.brand {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    letter-spacing: .04em;
+}
 
-        #mobileMenu {
-            display: none;
-        }
+.subtitle {
+    color: #d6c39f;
+    font: 11px Arial, sans-serif;
+    letter-spacing: .12em;
+    margin-top: 5px;
+}
 
-        #mobileMenu.open {
-            display: block;
-        }
+main {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    padding: 55px 24px;
+}
 
-        .article-reader {
-            font-family: Georgia, serif;
-            line-height: 1.9;
-            white-space: pre-wrap;
-            overflow-wrap: anywhere;
-        }
-    </style>
+.back {
+    display: inline-block;
+    margin-bottom: 28px;
+    color: #8a6d3b;
+    text-decoration: none;
+    font: bold 12px Arial, sans-serif;
+}
+
+.paper {
+    background: white;
+    border: 1px solid #e7e1d6;
+    padding: 55px;
+    box-shadow: 0 8px 30px #172b3b0b;
+    min-width: 0;
+}
+
+.category {
+    color: #987744;
+    text-transform: uppercase;
+    letter-spacing: .16em;
+    font: 11px Arial, sans-serif;
+    margin-bottom: 18px;
+}
+
+h1 {
+    color: var(--navy);
+    font-weight: normal;
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.2;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.separator {
+    width: 65px;
+    height: 4px;
+    background: var(--gold);
+    margin: 30px 0;
+}
+
+.content {
+    font-size: 19px;
+    line-height: 1.95;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.signature {
+    border-top: 1px solid #e7e1d6;
+    margin-top: 55px;
+    padding-top: 25px;
+}
+
+.signature strong {
+    display: block;
+    color: var(--navy);
+    font-size: 19px;
+    font-weight: normal;
+}
+
+.signature small {
+    color: var(--muted);
+    font: 11px Arial, sans-serif;
+}
+
+footer {
+    background: #101f31;
+    color: #d9e0e7;
+    text-align: center;
+    padding: 30px 20px;
+    font: 12px Arial, sans-serif;
+}
+
+footer a {
+    color: #e2c78d;
+    text-decoration: none;
+}
+
+@media(max-width: 600px) {
+
+    header {
+        padding: 16px;
+    }
+
+    .brand {
+        font-size: 17px;
+    }
+
+    .subtitle {
+        font-size: 9px;
+        letter-spacing: .08em;
+    }
+
+    main {
+        padding: 28px 12px;
+    }
+
+    .paper {
+        padding: 25px 19px;
+    }
+
+    h1 {
+        font-size: clamp(27px, 8vw, 38px);
+    }
+
+    .content {
+        font-size: 17px;
+        line-height: 1.85;
+    }
+
+    .signature {
+        margin-top: 38px;
+    }
+
+}
+
+@media(max-width: 350px) {
+
+    .paper {
+        padding: 20px 14px;
+    }
+
+    .content {
+        font-size: 16px;
+    }
+
+}
+
+</style>
+
 </head>
 
-<body class="font-sans">
+<body>
 
-    <!-- HEADER -->
+<header>
 
-    <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="header-inner">
 
-        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+        <a class="brand" href="${location.origin}/">
+            Adilson de Souza Filho
+        </a>
 
-            <a href="#inicio" class="text-navy">
-                <span class="font-serif text-xl md:text-2xl font-bold">
-                    Adilson de Souza Filho
-                </span>
+        <div class="subtitle">
+            AUTOR · TEOLOGIA · FILOSOFIA · EDUCAÇÃO
+        </div>
 
-                <span class="block text-xs tracking-widest text-gold uppercase mt-1">
-                    Autor · Teologia · Filosofia
-                </span>
-            </a>
+    </div>
 
-            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold">
+</header>
 
-                <a href="#inicio" class="hover:text-gold">Início</a>
-                <a href="#livros" class="hover:text-gold">Livros</a>
-                <a href="#artigos" class="hover:text-gold">Artigos</a>
-                <a href="#areas" class="hover:text-gold">Áreas</a>
-                <a href="#autor" class="hover:text-gold">O autor</a>
+<main>
 
-            </nav>
+    <a class="back" href="${location.origin}/#artigos">
+        ← VOLTAR AOS ARTIGOS
+    </a>
 
-            <button
-                id="menuButton"
-                type="button"
-                class="md:hidden text-navy text-2xl"
-                aria-label="Abrir menu"
-                aria-expanded="false">
-                ☰
-            </button>
+    <article class="paper">
+
+        <div class="category">${safeCategory}</div>
+
+        <h1>${safeTitle}</h1>
+
+        <div class="separator"></div>
+
+        <div class="content">${safeContent}</div>
+
+        <div class="signature">
+
+            <strong>Adilson de Souza Filho</strong>
+
+            <small>
+                Autor · Teologia · Filosofia · Educação
+            </small>
 
         </div>
 
-        <div id="mobileMenu" class="md:hidden border-t border-gray-100 bg-white">
+    </article>
 
-            <nav class="flex flex-col px-6 py-5 gap-4 text-sm font-semibold">
+</main>
 
-                <a href="#inicio">Início</a>
-                <a href="#livros">Livros</a>
-                <a href="#artigos">Artigos</a>
-                <a href="#areas">Áreas</a>
-                <a href="#autor">O autor</a>
+<footer>
 
-            </nav>
+    Adilson de Souza Filho
 
-        </div>
+    <br><br>
 
-    </header>
+    © ${new Date().getFullYear()} Todos os direitos reservados.
 
+</footer>
 
-    <!-- HERO -->
+</body>
+</html>`;
 
-    <section id="inicio" class="hero text-white">
+    articleWindow.document.open();
+    articleWindow.document.write(documentContent);
+    articleWindow.document.close();
+}
 
-        <div class="max-w-7xl mx-auto px-6 py-28 md:py-36">
+/* CRIAR CARD DE ARTIGO */
 
-            <div class="max-w-3xl">
+function createArticleCard(article) {
 
-                <p class="text-gold uppercase tracking-[.3em] text-xs mb-7">
-                    Pensamento · Conhecimento · Reflexão
-                </p>
+    const card = document.createElement("article");
+    card.className = "article";
 
-                <h1 class="font-serif text-4xl md:text-6xl leading-tight mb-8">
-                    Ideias que provocam diálogo e reflexão.
-                </h1>
+    const category = document.createElement("div");
+    category.className = "category";
+    category.textContent = article.category;
 
-                <div class="gold-line mb-8"></div>
+    const title = document.createElement("h3");
+    title.textContent = article.title;
 
-                <p class="text-gray-300 text-lg leading-relaxed max-w-2xl mb-10">
-                    Um espaço dedicado à produção intelectual, ao diálogo
-                    entre diferentes campos do conhecimento e à reflexão
-                    sobre os desafios da contemporaneidade.
-                </p>
+    const description = document.createElement("p");
+    description.textContent = article.description;
 
-                <div class="flex flex-wrap gap-4">
+    const button = document.createElement("button");
+    button.className = "read-button";
+    button.type = "button";
+    button.textContent = "CONTINUAR LENDO";
 
-                    <a href="#livros"
-                       class="bg-gold text-navy px-7 py-4 text-sm font-bold tracking-wider hover:bg-white transition">
-                        CONHEÇA OS LIVROS
-                    </a>
+    button.addEventListener("click", () => {
+        openArticle(article);
+    });
 
-                    <a href="#artigos"
-                       class="border border-white/40 px-7 py-4 text-sm font-bold tracking-wider hover:bg-white hover:text-navy transition">
-                        LER ARTIGOS
-                    </a>
+    card.append(category, title, description, button);
 
-                </div>
+    return card;
+}
 
-            </div>
+/* CARREGAR ARTIGOS DO SERVIDOR */
 
-        </div>
+async function loadArticles() {
 
-    </section>
+    const grid = document.getElementById("articlesGrid");
 
+    try {
 
-    <!-- APRESENTAÇÃO -->
+        const response = await fetch("./artigos/index.json");
 
-    <section class="bg-white py-16">
-
-        <div class="max-w-5xl mx-auto px-6 text-center">
-
-            <p class="text-gold uppercase tracking-widest text-xs mb-5">
-                Uma proposta de reflexão
-            </p>
-
-            <h2 class="font-serif text-3xl md:text-4xl text-navy mb-7">
-                Conhecimento em diálogo
-            </h2>
-
-            <p class="text-muted leading-loose text-lg max-w-3xl mx-auto">
-                A produção intelectual é um caminho de investigação,
-                questionamento e construção de novas perspectivas.
-                Teologia, filosofia, educação e história se encontram
-                em um espaço de diálogo e reflexão.
-            </p>
-
-        </div>
-
-    </section>
-
-
-    <!-- LIVROS -->
-
-    <section id="livros" class="py-24">
-
-        <div class="max-w-7xl mx-auto px-6">
-
-            <div class="mb-14">
-
-                <p class="text-gold uppercase tracking-widest text-xs mb-4">
-                    Publicações
-                </p>
-
-                <h2 class="font-serif text-4xl text-navy mb-5">
-                    Livros
-                </h2>
-
-                <div class="gold-line mb-6"></div>
-
-                <p class="text-muted max-w-2xl leading-relaxed">
-                    Conheça as publicações de Adilson de Souza Filho
-                    e suas reflexões sobre diferentes áreas do conhecimento.
-                </p>
-
-            </div>
-
-            <div id="booksGrid"
-                 class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8">
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ARTIGOS -->
-
-    <section id="artigos" class="bg-white py-24">
-
-        <div class="max-w-7xl mx-auto px-6">
-
-            <div class="mb-12">
-
-                <p class="text-gold uppercase tracking-widest text-xs mb-4">
-                    Textos e reflexões
-                </p>
-
-                <h2 class="font-serif text-4xl text-navy mb-5">
-                    Artigos
-                </h2>
-
-                <div class="gold-line mb-6"></div>
-
-                <p class="text-muted max-w-2xl leading-relaxed">
-                    Leia artigos e textos sobre teologia, filosofia,
-                    educação e outros temas.
-                </p>
-
-            </div>
-
-            <input
-                id="articleSearch"
-                type="search"
-                placeholder="Pesquisar artigos..."
-                class="w-full md:w-96 border border-gray-200 bg-paper px-5 py-4 outline-none focus:border-gold mb-8">
-
-            <div id="categoryFilters"
-                 class="flex flex-wrap gap-3 mb-10">
-            </div>
-
-            <div id="articlesGrid"
-                 class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-
-                <p class="text-muted">Carregando artigos...</p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ÁREAS -->
-
-    <section id="areas" class="py-24">
-
-        <div class="max-w-7xl mx-auto px-6">
-
-            <div class="mb-14">
-
-                <p class="text-gold uppercase tracking-widest text-xs mb-4">
-                    Campos de investigação
-                </p>
-
-                <h2 class="font-serif text-4xl text-navy mb-5">
-                    Áreas de atuação
-                </h2>
-
-                <div class="gold-line"></div>
-
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-
-                <div class="bg-white p-8 border-t-2 border-gold">
-                    <h3 class="font-serif text-2xl text-navy mb-4">
-                        Teologia
-                    </h3>
-                    <p class="text-muted leading-relaxed text-sm">
-                        Reflexões sobre a tradição teológica,
-                        a criação e a interpretação das Escrituras.
-                    </p>
-                </div>
-
-                <div class="bg-white p-8 border-t-2 border-gold">
-                    <h3 class="font-serif text-2xl text-navy mb-4">
-                        Filosofia
-                    </h3>
-                    <p class="text-muted leading-relaxed text-sm">
-                        Investigação do pensamento, da existência,
-                        da hermenêutica e da condição humana.
-                    </p>
-                </div>
-
-                <div class="bg-white p-8 border-t-2 border-gold">
-                    <h3 class="font-serif text-2xl text-navy mb-4">
-                        Educação
-                    </h3>
-                    <p class="text-muted leading-relaxed text-sm">
-                        Reflexões sobre conhecimento, formação
-                        e práticas educacionais.
-                    </p>
-                </div>
-
-                <div class="bg-white p-8 border-t-2 border-gold">
-                    <h3 class="font-serif text-2xl text-navy mb-4">
-                        História
-                    </h3>
-                    <p class="text-muted leading-relaxed text-sm">
-                        Diálogos com a história e suas relações
-                        com a cultura e o pensamento.
-                    </p>
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- AUTOR -->
-
-    <section id="autor" class="bg-navy text-white py-24">
-
-        <div class="max-w-5xl mx-auto px-6">
-
-            <p class="text-gold uppercase tracking-widest text-xs mb-5">
-                Sobre
-            </p>
-
-            <h2 class="font-serif text-4xl md:text-5xl mb-8">
-                O autor
-            </h2>
-
-            <div class="gold-line mb-10"></div>
-
-            <p class="text-gray-300 text-lg leading-loose mb-8">
-                Adilson de Souza Filho desenvolve trabalhos e publicações
-                nas áreas de Teologia, Ciências da Religião, História e
-                Filosofia hermenêutica. Sua produção propõe diálogos entre
-                a tradição teológica, a cultura e os desafios contemporâneos.
-            </p>
-
-            <blockquote class="border-l-2 border-gold pl-7 py-3 mt-12">
-
-                <p class="font-serif italic text-2xl text-white leading-relaxed">
-                    "O conhecimento cresce quando diferentes campos
-                    de pensamento entram em diálogo."
-                </p>
-
-            </blockquote>
-
-        </div>
-
-    </section>
-
-
-    <!-- FOOTER -->
-
-    <footer class="bg-[#101d2e] text-gray-400 py-12">
-
-        <div class="max-w-7xl mx-auto px-6">
-
-            <div class="flex flex-col md:flex-row justify-between gap-8">
-
-                <div>
-
-                    <h3 class="font-serif text-2xl text-white mb-3">
-                        Adilson de Souza Filho
-                    </h3>
-
-                    <p class="text-sm">
-                        Autor · Teologia · Filosofia · Educação
-                    </p>
-
-                </div>
-
-                <div class="flex flex-wrap gap-6 text-sm">
-
-                    <a href="#inicio" class="hover:text-gold">Início</a>
-                    <a href="#livros" class="hover:text-gold">Livros</a>
-                    <a href="#artigos" class="hover:text-gold">Artigos</a>
-                    <a href="#autor" class="hover:text-gold">O autor</a>
-
-                </div>
-
-            </div>
-
-            <div class="border-t border-white/10 mt-10 pt-7 text-xs text-center">
-                © <span id="currentYear"></span> Adilson de Souza Filho.
-                Todos os direitos reservados.
-            </div>
-
-        </div>
-
-    </footer>
-
-
-    <!-- JAVASCRIPT -->
-
-    <script>
-
-        // ==========================================
-        // CONFIGURAÇÕES GERAIS
-        // ==========================================
-
-        document.getElementById("currentYear").textContent =
-            new Date().getFullYear();
-
-
-        // ==========================================
-        // MENU MOBILE
-        // ==========================================
-
-        const menuButton = document.getElementById("menuButton");
-        const mobileMenu = document.getElementById("mobileMenu");
-
-        menuButton.addEventListener("click", () => {
-
-            const opened = mobileMenu.classList.toggle("open");
-
-            menuButton.textContent = opened ? "✕" : "☰";
-            menuButton.setAttribute("aria-expanded", opened);
-
-        });
-
-        mobileMenu.querySelectorAll("a").forEach(link => {
-
-            link.addEventListener("click", () => {
-
-                mobileMenu.classList.remove("open");
-
-                menuButton.textContent = "☰";
-                menuButton.setAttribute("aria-expanded", "false");
-
-            });
-
-        });
-
-
-        // ==========================================
-        // LIVROS
-        // ==========================================
-
-        const books = [
-
-            {
-                title: "Interpretar Textos",
-                image: "assets/1.jpg"
-            },
-
-            {
-                title: "Gênesis e a partícula de Deus",
-                image: "assets/2.jpg"
-            },
-
-            {
-                title: "Espírito Santo: carisma e poder",
-                image: "assets/3.jpg"
-            },
-
-            {
-                title: "Educar sob a ótica Cristã",
-                image: "assets/4.jpg"
-            },
-
-            {
-                title: "Gênesis 1-2: mito ou saga",
-                image: "assets/5.jpg"
-            },
-
-            {
-                title: "A Teologia da Criação sob a perspectiva da teologia de João Calvino e Karl Barth",
-                image: "assets/6.jpg"
-            },
-
-            {
-                title: "De onde vem o mal?",
-                image: "assets/7.jpg"
-            },
-
-            {
-                title: "Gênesis — Volume 1: A Saga da Criação na teologia de Karl Barth",
-                image: "assets/8.jpg"
-            },
-
-            {
-                title: "Gênesis 1-2: É sobre Salvação? Barth e Ricoeur respondem",
-                image: "assets/9.jpg"
-            },
-
-            {
-                title: "Criação: uma teologia filosófico-teológica — Escritos",
-                image: "assets/10.jpg"
-            }
-
-        ];
-
-
-        const booksGrid = document.getElementById("booksGrid");
-
-
-        function renderBooks() {
-
-            booksGrid.innerHTML = "";
-
-            books.forEach(book => {
-
-                const card = document.createElement("article");
-
-                card.className =
-                    "book-card bg-white p-4 border border-gray-100";
-
-                const image = document.createElement("img");
-
-                image.src = book.image;
-                image.alt = "Capa do livro " + book.title;
-                image.loading = "lazy";
-
-                image.className =
-                    "book-cover w-full bg-gray-100 mb-5";
-
-                image.onerror = () => {
-                    image.alt = "Capa não disponível";
-                };
-
-
-                const title = document.createElement("h3");
-
-                title.className =
-                    "font-serif text-lg text-navy leading-snug mb-5";
-
-                title.textContent = book.title;
-
-
-                const link = document.createElement("a");
-
-                link.href =
-                    "https://www.amazon.com.br/s?k=" +
-                    encodeURIComponent(book.title);
-
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
-
-                link.className =
-                    "text-gold text-xs font-bold tracking-wider hover:text-navy";
-
-                link.textContent = "ENCONTRAR LIVRO →";
-
-
-                card.append(image, title, link);
-
-                booksGrid.appendChild(card);
-
-            });
-
+        if (!response.ok) {
+            throw new Error("Não foi possível carregar o índice.");
         }
 
-        renderBooks();
+        const filenames = await response.json();
 
-
-        // ==========================================
-        // UTILITÁRIO: ESCAPAR HTML
-        // ==========================================
-
-        function escapeHTML(value) {
-
-            return String(value).replace(/[&<>"']/g, char => ({
-
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#039;"
-
-            })[char]);
-
+        if (!Array.isArray(filenames)) {
+            throw new Error("O índice de artigos não é válido.");
         }
 
+        grid.innerHTML = "";
 
-        // ==========================================
-        // LEITOR DE ARTIGOS EM NOVA ABA
-        // ==========================================
+        if (filenames.length === 0) {
 
-        function openArticle(article) {
+            grid.innerHTML = `
+                <div class="empty-articles">
+                    Nenhum artigo publicado no momento.
+                </div>
+            `;
 
-            const articleWindow = window.open("about:blank", "_blank");
-
-            if (!articleWindow) {
-
-                alert("Permita a abertura de novas abas para ler o artigo.");
-
-                return;
-
-            }
-
-            const readerDocument = articleWindow.document;
-
-            const safeTitle = escapeHTML(article.title);
-            const safeCategory = escapeHTML(article.category);
-            const safeDescription = escapeHTML(article.description);
-            const safeContent = escapeHTML(article.content);
-
-            readerDocument.open();
-
-            readerDocument.write(`
-
-                <!DOCTYPE html>
-                <html lang="pt-BR">
-
-                <head>
-
-                    <meta charset="UTF-8">
-
-                    <meta name="viewport"
-                          content="width=device-width, initial-scale=1.0">
-
-                    <title>${safeTitle} | Adilson de Souza Filho</title>
-
-                    <meta name="description" content="${safeDescription}">
-
-                    <script src="https://cdn.tailwindcss.com"><\/script>
-
-                    <script>
-                        tailwind.config = {
-                            theme: {
-                                extend: {
-                                    colors: {
-                                        navy: "#14263d",
-                                        gold: "#b99a62",
-                                        ink: "#273344",
-                                        muted: "#687586",
-                                        paper: "#f7f5f0"
-                                    },
-                                    fontFamily: {
-                                        serif: ["Georgia", "serif"]
-                                    }
-                                }
-                            }
-                        };
-                    <\/script>
-
-                </head>
-
-                <body class="bg-paper text-ink min-h-screen">
-
-                    <header class="bg-white border-b border-gray-200">
-
-                        <div class="max-w-5xl mx-auto px-6 py-6">
-
-                            <a href="${location.origin}/"
-                               class="font-serif text-xl md:text-2xl font-bold text-navy">
-                                Adilson de Souza Filho
-                            </a>
-
-                            <p class="text-xs uppercase tracking-widest text-gold mt-1">
-                                Autor · Teologia · Filosofia · Educação
-                            </p>
-
-                        </div>
-
-                    </header>
-
-
-                    <main class="max-w-4xl mx-auto px-6 py-12 md:py-16">
-
-                        <a href="${location.origin}/#artigos"
-                           class="inline-block text-sm text-gold hover:text-navy mb-10">
-                            ← Voltar aos artigos
-                        </a>
-
-                        <article class="bg-white border border-gray-200 shadow-sm p-7 md:p-14">
-
-                            <p class="text-xs uppercase tracking-widest text-gold mb-5">
-                                ${safeCategory}
-                            </p>
-
-                            <h1 class="font-serif text-3xl md:text-5xl text-navy leading-tight">
-                                ${safeTitle}
-                            </h1>
-
-                            <div class="w-16 h-1 bg-gold my-8"></div>
-
-                            <p class="text-muted text-lg leading-relaxed mb-10">
-                                ${safeDescription}
-                            </p>
-
-                            <div class="font-serif text-lg md:text-xl text-ink leading-loose whitespace-pre-wrap break-words">
-                                ${safeContent}
-                            </div>
-
-                            <div class="border-t border-gray-200 mt-14 pt-8">
-
-                                <p class="font-serif text-navy text-lg">
-                                    Adilson de Souza Filho
-                                </p>
-
-                                <p class="text-xs text-muted mt-2">
-                                    Autor · Teologia · Filosofia · Educação
-                                </p>
-
-                            </div>
-
-                        </article>
-
-                    </main>
-
-
-                    <footer class="bg-navy text-gray-300 py-10">
-
-                        <div class="max-w-5xl mx-auto px-6 text-center">
-
-                            <p class="font-serif text-white text-lg">
-                                Adilson de Souza Filho
-                            </p>
-
-                            <p class="text-xs mt-3">
-                                © ${new Date().getFullYear()} Todos os direitos reservados.
-                            </p>
-
-                        </div>
-
-                    </footer>
-
-                </body>
-                </html>
-
-            `);
-
-            readerDocument.close();
-
+            return;
         }
 
+        for (const filename of filenames) {
 
-        // ==========================================
-        // PARSER DOS ARQUIVOS TXT
-        // ==========================================
-
-        function parseArticle(text, filename) {
-
-            const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/);
-
-            let title = "";
-            let category = "Geral";
-            let description = "";
-            let contentStart = 0;
-
-            for (let i = 0; i < lines.length; i++) {
-
-                const line = lines[i].trim();
-
-                if (!line) {
-
-                    if (title || description || category !== "Geral") {
-                        contentStart = i + 1;
-                    }
-
-                    continue;
-
-                }
-
-                const match = line.match(
-                    /^(TITULO|TÍTULO|CATEGORIA|DESCRICAO|DESCRIÇÃO)\s*:\s*(.*)$/i
-                );
-
-                if (!match) break;
-
-                const key = match[1]
-                    .normalize("NFD")
-                    .replace(/[\u0300-\u036f]/g, "")
-                    .toUpperCase();
-
-                const value = match[2].trim();
-
-                if (key === "TITULO") title = value;
-                if (key === "CATEGORIA") category = value || "Geral";
-                if (key === "DESCRICAO") description = value;
-
-                contentStart = i + 1;
-
+            if (
+                typeof filename !== "string" ||
+                !filename.toLowerCase().endsWith(".txt") ||
+                filename.includes("/") ||
+                filename.includes("\\") ||
+                filename.includes("..")
+            ) {
+                continue;
             }
-
-            let content = lines.slice(contentStart).join("\n").trim();
-
-            // TXT sem metadados.
-
-            if (!title && !description && category === "Geral") {
-                content = text.trim();
-            }
-
-            if (!title) {
-
-                title = filename
-                    .replace(/\.txt$/i, "")
-                    .replace(/[_-]/g, " ");
-
-            }
-
-            if (!description) {
-
-                description = content
-                    .replace(/\s+/g, " ")
-                    .trim()
-                    .slice(0, 180);
-
-                if (content.length > 180) {
-                    description += "...";
-                }
-
-            }
-
-            return {
-                title,
-                category,
-                description,
-                content,
-                filename
-            };
-
-        }
-
-
-        // ==========================================
-        // CARTÃO DE ARTIGO
-        // ==========================================
-
-        function createArticleCard(article) {
-
-            const card = document.createElement("article");
-
-            card.className =
-                "article-card border border-gray-200 p-7 bg-white";
-
-
-            const category = document.createElement("p");
-
-            category.className =
-                "text-xs uppercase tracking-widest text-gold mb-4";
-
-            category.textContent = article.category;
-
-
-            const title = document.createElement("h3");
-
-            title.className =
-                "font-serif text-2xl text-navy mb-4";
-
-            title.textContent = article.title;
-
-
-            const description = document.createElement("p");
-
-            description.className =
-                "text-muted leading-relaxed mb-6";
-
-            description.textContent = article.description;
-
-
-            const button = document.createElement("button");
-
-            button.type = "button";
-
-            button.className =
-                "inline-block text-sm font-semibold text-gold hover:text-navy";
-
-            button.textContent = "CONTINUAR LENDO →";
-
-            button.addEventListener("click", () => {
-                openArticle(article);
-            });
-
-
-            card.append(
-                category,
-                title,
-                description,
-                button
-            );
-
-            return card;
-
-        }
-
-
-        // ==========================================
-        // SISTEMA DE ARTIGOS
-        // ==========================================
-
-        const articlesGrid =
-            document.getElementById("articlesGrid");
-
-        const articleSearch =
-            document.getElementById("articleSearch");
-
-        const categoryFilters =
-            document.getElementById("categoryFilters");
-
-        let articles = [];
-
-        let selectedCategory = "Todos";
-
-
-        // ==========================================
-        // FILTROS
-        // ==========================================
-
-        function renderCategoryFilters() {
-
-            const categories = [
-
-                "Todos",
-
-                ...new Set(
-                    articles.map(article => article.category)
-                )
-
-            ];
-
-            categoryFilters.innerHTML = "";
-
-            categories.forEach(category => {
-
-                const button = document.createElement("button");
-
-                button.type = "button";
-                button.textContent = category;
-
-                button.className =
-                    "px-5 py-2 text-xs uppercase tracking-wider border transition";
-
-                if (category === selectedCategory) {
-
-                    button.classList.add(
-                        "bg-navy",
-                        "text-white",
-                        "border-navy"
-                    );
-
-                } else {
-
-                    button.classList.add(
-                        "bg-white",
-                        "text-navy",
-                        "border-gray-200"
-                    );
-
-                }
-
-                button.addEventListener("click", () => {
-
-                    selectedCategory = category;
-
-                    renderCategoryFilters();
-                    renderArticles();
-
-                });
-
-                categoryFilters.appendChild(button);
-
-            });
-
-        }
-
-
-        // ==========================================
-        // RENDERIZAÇÃO DOS ARTIGOS
-        // ==========================================
-
-        function renderArticles() {
-
-            const search = articleSearch.value
-                .trim()
-                .toLowerCase();
-
-            const filtered = articles.filter(article => {
-
-                const matchesCategory =
-                    selectedCategory === "Todos" ||
-                    article.category === selectedCategory;
-
-                const searchable = [
-
-                    article.title,
-                    article.category,
-                    article.description,
-                    article.content
-
-                ].join(" ").toLowerCase();
-
-                return matchesCategory &&
-                    searchable.includes(search);
-
-            });
-
-            articlesGrid.innerHTML = "";
-
-            if (filtered.length === 0) {
-
-                const message = document.createElement("p");
-
-                message.className =
-                    "text-muted col-span-full py-10";
-
-                message.textContent =
-                    "Nenhum artigo encontrado.";
-
-                articlesGrid.appendChild(message);
-
-                return;
-
-            }
-
-            filtered.forEach(article => {
-
-                articlesGrid.appendChild(
-                    createArticleCard(article)
-                );
-
-            });
-
-        }
-
-
-        articleSearch.addEventListener("input", renderArticles);
-
-
-        // ==========================================
-        // CARREGAMENTO DOS TXT
-        // ==========================================
-
-        async function loadArticles() {
 
             try {
 
-                const response = await fetch(
-                    "./artigos/index.json",
-                    { cache: "no-cache" }
+                const articleResponse = await fetch(
+                    "./artigos/" + encodeURIComponent(filename)
                 );
 
-                if (!response.ok) {
-                    throw new Error("Não foi possível carregar index.json.");
+                if (!articleResponse.ok) {
+                    console.warn("Artigo não encontrado:", filename);
+                    continue;
                 }
 
-                const filenames = await response.json();
+                const rawText = await articleResponse.text();
 
-                if (!Array.isArray(filenames)) {
-                    throw new Error("index.json precisa conter uma lista.");
+                if (!rawText.trim()) {
+                    continue;
                 }
 
-                const loaded = await Promise.all(
+                const article = parseArticle(filename, rawText);
 
-                    filenames.map(async filename => {
-
-                        try {
-
-                            const articleResponse = await fetch(
-                                "./artigos/" + encodeURIComponent(filename)
-                            );
-
-                            if (!articleResponse.ok) {
-                                throw new Error("Arquivo não encontrado.");
-                            }
-
-                            const text = await articleResponse.text();
-
-                            return parseArticle(text, filename);
-
-                        } catch (error) {
-
-                            console.error(
-                                "Erro ao carregar artigo:",
-                                filename,
-                                error
-                            );
-
-                            return null;
-
-                        }
-
-                    })
-
-                );
-
-                articles = loaded.filter(Boolean);
-
-                renderCategoryFilters();
-                renderArticles();
-
-                if (articles.length === 0) {
-
-                    articlesGrid.innerHTML = `
-                        <p class="text-muted col-span-full">
-                            Nenhum artigo válido foi encontrado.
-                            Verifique os arquivos TXT e o index.json.
-                        </p>
-                    `;
-
-                }
+                grid.appendChild(createArticleCard(article));
 
             } catch (error) {
 
-                console.error(error);
-
-                articlesGrid.innerHTML = `
-                    <div class="col-span-full bg-paper border border-gray-200 p-7">
-
-                        <h3 class="font-serif text-xl text-navy mb-3">
-                            Erro ao carregar os artigos
-                        </h3>
-
-                        <p class="text-muted leading-relaxed">
-                            Verifique se a pasta artigos existe e se
-                            o arquivo index.json está publicado corretamente.
-                        </p>
-
-                    </div>
-                `;
+                console.error(
+                    "Erro ao carregar artigo:",
+                    filename,
+                    error
+                );
 
             }
 
         }
 
-        loadArticles();
+        if (!grid.children.length) {
 
-    </script>
+            grid.innerHTML = `
+                <div class="empty-articles">
+                    Não foi possível encontrar artigos publicados.
+                </div>
+            `;
+
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        grid.innerHTML = `
+            <div class="empty-articles">
+                Não foi possível carregar os artigos.
+                Verifique a pasta artigos e o arquivo index.json.
+            </div>
+        `;
+
+    }
+
+}
+
+loadArticles();
+
+</script>
 
 </body>
 </html>
-
+```
