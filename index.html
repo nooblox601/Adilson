@@ -1,148 +1,159 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+\<!DOCTYPE html>
 
-    <title>Adilson de Souza Filho | Autor</title>
+\<html lang="pt-BR">
+\<head>
+&#x20;   \<meta charset="UTF-8">
+&#x20;   \<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Site oficial de Adilson de Souza Filho. Livros, artigos e pesquisas sobre Teologia, Filosofia, Educação e História.">
+```
+<title>Adilson de Souza Filho | Autor</title>
 
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2314263d'/%3E%3Ctext x='50' y='70' font-size='65' text-anchor='middle' fill='%23b99a62' font-family='Georgia'%3EA%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Site oficial de Adilson de Souza Filho. Livros, artigos e pesquisas sobre Teologia, Filosofia, Educação e História.">
 
-    <script src="https://cdn.tailwindcss.com"></script>
+<meta name="theme-color" content="#14263d">
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        navy: "#14263d",
-                        gold: "#b99a62",
-                        paper: "#f7f5f0",
-                        ink: "#273344",
-                        muted: "#687586"
-                    },
-                    fontFamily: {
-                        serif: ["Georgia", "serif"]
-                    }
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2314263d'/%3E%3Ctext x='50' y='72' font-size='68' text-anchor='middle' fill='%23b99a62' font-family='Georgia'%3EA%3C/text%3E%3C/svg%3E">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    navy: "#14263d",
+                    gold: "#b99a62",
+                    paper: "#f7f5f0",
+                    ink: "#273344",
+                    muted: "#687586"
+                },
+                fontFamily: {
+                    serif: ["Georgia", "serif"]
                 }
             }
-        };
-    </script>
-
-    <style>
-        html {
-            scroll-behavior: smooth;
         }
+    };
+</script>
 
-        body {
-            background: #f7f5f0;
-            color: #273344;
-        }
+<style>
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 90px;
+    }
 
-        .book-card {
-            transition: transform .25s, box-shadow .25s;
-        }
+    body {
+        background: #f7f5f0;
+        color: #273344;
+    }
 
-        .book-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 35px rgba(20,38,61,.12);
-        }
+    .book-card,
+    .article-card {
+        transition: transform .25s ease, box-shadow .25s ease;
+    }
 
-        .article-card {
-            transition: transform .2s, box-shadow .2s;
-        }
+    .book-card:hover,
+    .article-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(20, 38, 61, .10);
+    }
 
-        .article-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 30px rgba(20,38,61,.08);
-        }
+    .gold-line {
+        width: 55px;
+        height: 3px;
+        background: #b99a62;
+    }
 
-        .article-content {
-            white-space: pre-wrap;
-            line-height: 1.9;
-            overflow-wrap: anywhere;
-        }
+    .nav-link {
+        transition: color .2s;
+    }
 
-        .gold-line {
-            width: 55px;
-            height: 3px;
-            background: #b99a62;
-        }
+    .nav-link:hover {
+        color: #b99a62;
+    }
 
-        .nav-link {
-            transition: color .2s;
-        }
+    .book-cover {
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        background: #eeeae2;
+    }
 
-        .nav-link:hover {
-            color: #b99a62;
-        }
+    .article-content {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        line-height: 1.9;
+    }
 
-        .book-cover {
-            aspect-ratio: 3 / 4;
-            object-fit: cover;
-        }
-    </style>
-</head>
+    .article-content.hidden {
+        display: none;
+    }
 
-<body>
+    .article-card button {
+        cursor: pointer;
+    }
+</style>
+```
 
-<!-- HEADER -->
+\</head>
 
-<header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-200">
+\<body>
 
-    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+\<!-- HEADER -->
 
-        <a href="#inicio" class="flex flex-col">
-            <span class="font-serif text-xl font-bold text-navy">
-                Adilson de Souza Filho
-            </span>
+\<header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-200">
 
-            <span class="text-xs tracking-widest text-gold uppercase">
-                Autor · Teologia · Filosofia · Educação
-            </span>
-        </a>
+```
+<div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
 
-        <button
-            id="menuButton"
-            class="md:hidden text-2xl text-navy"
-            aria-label="Abrir menu"
-            aria-expanded="false">
-            ☰
-        </button>
+    <a href="#inicio" class="flex flex-col">
+        <span class="font-serif text-xl font-bold text-navy">
+            Adilson de Souza Filho
+        </span>
 
-        <nav id="desktopNavigation" class="hidden md:flex gap-8 text-sm font-medium">
+        <span class="text-xs tracking-widest text-gold uppercase">
+            Autor · Teologia · Filosofia · Educação
+        </span>
+    </a>
 
-            <a href="#inicio" class="nav-link">Início</a>
-            <a href="#livros" class="nav-link">Livros</a>
-            <a href="#artigos" class="nav-link">Artigos</a>
-            <a href="#areas" class="nav-link">Áreas</a>
-            <a href="#autor" class="nav-link">O autor</a>
+    <button
+        id="menuButton"
+        class="md:hidden text-2xl text-navy"
+        aria-label="Abrir menu"
+        aria-expanded="false">
+        ☰
+    </button>
 
-        </nav>
+    <nav class="hidden md:flex gap-8 text-sm font-medium">
 
-    </div>
-
-    <nav id="mobileNavigation" class="hidden md:hidden bg-white border-t border-gray-200 px-6 py-4">
-
-        <div class="flex flex-col gap-4">
-
-            <a href="#inicio">Início</a>
-            <a href="#livros">Livros</a>
-            <a href="#artigos">Artigos</a>
-            <a href="#areas">Áreas</a>
-            <a href="#autor">O autor</a>
-
-        </div>
+        <a href="#inicio" class="nav-link">Início</a>
+        <a href="#livros" class="nav-link">Livros</a>
+        <a href="#artigos" class="nav-link">Artigos</a>
+        <a href="#areas" class="nav-link">Áreas</a>
+        <a href="#autor" class="nav-link">O autor</a>
 
     </nav>
 
-</header>
+</div>
 
+<nav id="mobileNavigation" class="hidden md:hidden bg-white border-t border-gray-200 px-6 py-4">
 
-<main>
+    <div class="flex flex-col gap-4">
 
+        <a href="#inicio">Início</a>
+        <a href="#livros">Livros</a>
+        <a href="#artigos">Artigos</a>
+        <a href="#areas">Áreas</a>
+        <a href="#autor">O autor</a>
+
+    </div>
+
+</nav>
+```
+
+\</header>
+
+\<main>
+
+```
 <!-- HERO -->
 
 <section id="inicio" class="bg-navy text-white">
@@ -209,7 +220,6 @@
 
     <div id="booksContainer"
          class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8">
-
     </div>
 
     <div class="text-center mt-14">
@@ -254,18 +264,20 @@
         </div>
 
 
-        <!-- PESQUISA -->
+        <!-- PESQUISA E FILTROS -->
 
-        <div class="flex flex-col md:flex-row gap-4 mb-8">
+        <div class="flex flex-col md:flex-row gap-4 mb-10">
 
             <input
                 type="search"
                 id="articleSearch"
                 placeholder="Pesquisar artigos..."
+                aria-label="Pesquisar artigos"
                 class="w-full border border-gray-300 px-5 py-4 outline-none focus:border-gold">
 
             <select
                 id="categoryFilter"
+                aria-label="Filtrar por categoria"
                 class="border border-gray-300 px-5 py-4 bg-white outline-none focus:border-gold">
 
                 <option value="all">Todas as categorias</option>
@@ -275,91 +287,13 @@
         </div>
 
 
-        <!-- LISTA DE ARTIGOS -->
+        <!-- ARTIGOS CARREGADOS AUTOMATICAMENTE -->
 
         <div id="articlesContainer"
              class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
 
             <p class="text-muted">
                 Carregando artigos...
-            </p>
-
-        </div>
-
-
-        <!-- UPLOAD -->
-
-        <div class="mt-20 bg-paper border border-gray-200 p-8 md:p-12">
-
-            <p class="text-gold uppercase tracking-widest text-sm mb-3">
-                Publicação de conteúdo
-            </p>
-
-            <h3 class="font-serif text-3xl text-navy mb-4">
-                Adicionar artigo (.txt)
-            </h3>
-
-            <p class="text-muted mb-8 max-w-2xl">
-                Selecione arquivos de texto para visualizar seus artigos
-                nesta página. O título será extraído do arquivo ou dos
-                metadados, quando disponíveis.
-            </p>
-
-
-            <div class="grid md:grid-cols-2 gap-5 mb-6">
-
-                <div>
-
-                    <label class="block text-sm font-semibold mb-2">
-                        Categoria
-                    </label>
-
-                    <select
-                        id="uploadCategory"
-                        class="w-full border border-gray-300 bg-white px-4 py-3">
-
-                        <option value="Geral">Geral</option>
-                        <option value="Teologia">Teologia</option>
-                        <option value="Filosofia">Filosofia</option>
-                        <option value="Educação">Educação</option>
-                        <option value="História">História</option>
-
-                    </select>
-
-                </div>
-
-
-                <div>
-
-                    <label class="block text-sm font-semibold mb-2">
-                        Arquivos .TXT
-                    </label>
-
-                    <input
-                        type="file"
-                        id="articleFiles"
-                        accept=".txt,text/plain"
-                        multiple
-                        class="w-full border border-gray-300 bg-white px-4 py-3">
-
-                </div>
-
-            </div>
-
-
-            <button
-                id="uploadButton"
-                class="bg-navy text-white px-8 py-4 hover:bg-gold hover:text-navy transition">
-
-                ADICIONAR ARTIGOS
-
-            </button>
-
-            <p id="uploadStatus" class="text-sm text-muted mt-4"></p>
-
-            <p class="text-xs text-muted mt-5">
-                Dica: use arquivos UTF-8. O upload é uma pré-visualização
-                local e não publica arquivos no servidor.
             </p>
 
         </div>
@@ -450,7 +384,7 @@
 </section>
 
 
-<!-- AUTOR -->
+<!-- SOBRE O AUTOR -->
 
 <section id="autor" class="bg-navy text-white py-24">
 
@@ -502,589 +436,43 @@
     </div>
 
 </section>
+```
 
-</main>
+\</main>
 
+\<!-- FOOTER -->
 
-<!-- FOOTER -->
+\<footer class="bg-white py-10 border-t border-gray-200">
 
-<footer class="bg-white py-10 border-t border-gray-200">
+```
+<div class="max-w-7xl mx-auto px-6 text-center">
 
-    <div class="max-w-7xl mx-auto px-6 text-center">
+    <p class="text-muted text-sm">
+        © <span id="currentYear"></span> Adilson de Souza Filho · Site do autor
+    </p>
 
-        <p class="text-muted text-sm">
-            © 2026 Adilson de Souza Filho · Site do autor
-        </p>
+    <a href="https://www.amazon.com.br/s?k=adilson+de+souza+filho"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="inline-block text-gold mt-4 hover:text-navy">
 
-        <a href="https://www.amazon.com.br/s?k=adilson+de+souza+filho"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="inline-block text-gold mt-4 hover:text-navy">
+        Publicações na Amazon ↗
 
-            Publicações na Amazon ↗
+    </a>
 
+    <div class="mt-8">
+
+        <a href="#inicio" class="text-sm text-muted hover:text-gold">
+            Voltar ao topo ↑
         </a>
-
-        <div class="mt-8">
-
-            <a href="#inicio" class="text-sm text-muted hover:text-gold">
-                Voltar ao topo ↑
-            </a>
-
-        </div>
 
     </div>
 
-</footer>
+</div>
+```
 
+\</footer>
 
-<script>
+\<script>  /\* =====================================    CONFIGURAÇÕES ===================================== \*/  document.getElementById("currentYear").textContent =     new Date().getFullYear();   /\* =====================================    MENU MOBILE ===================================== \*/  const menuButton = document.getElementById("menuButton");  const mobileNavigation = document.getElementById("mobileNavigation");  menuButton.addEventListener("click", () => {      const isOpen = !mobileNavigation.classList.contains("hidden");      mobileNavigation.classList.toggle("hidden");      menuButton.setAttribute("aria-expanded", String(!isOpen));  });  mobileNavigation.querySelectorAll("a").forEach(link => {      link.addEventListener("click", () => {          mobileNavigation.classList.add("hidden");          menuButton.setAttribute("aria-expanded", "false");      });  });   /\* =====================================    LIVROS ===================================== \*/  const books = [      "Interpretar Textos",      "Gênesis e a partícula de Deus",      "Espírito Santo: carisma e poder",      "Educar sob a ótica Cristã",      "Gênesis 1-2: mito ou saga",      "A Teologia da Criação sob a perspectiva da teologia de João Calvino e Karl Barth",      "De onde vem o mal?",      "Gênesis — Volume 1: A Saga da Criação na teologia de Karl Barth",      "Gênesis 1-2: É sobre Salvação? Barth e Ricoeur respondem",      "Criação: uma teologia filosófico-teológica — Escritos"  ];  const booksContainer = document.getElementById("booksContainer");  books.forEach((title, index) => {      const card = document.createElement("article");      card.className = "book-card";      const image = document.createElement("img");      image.src = \`assets/${index + 1}.jpg\`;      image.alt = \`Capa de ${title}\`;      image.className = "book-cover w-full";      image.loading = "lazy";      image.onerror = () => {          image.style.display = "none";      };      const heading = document.createElement("h3");      heading.className = "font-serif text-lg text-navy mt-4 mb-3";      heading.textContent = title;      const link = document.createElement("a");      link.href = "[https://www.amazon.com.br/s?k=](https://www.amazon.com.br/s?k=)" +         encodeURIComponent(title + " Adilson de Souza Filho");      link.target = "\_blank";      link.rel = "noopener noreferrer";      link.className =         "text-xs font-semibold tracking-wider text-gold hover\:text-navy";      link.textContent = "VER NA AMAZON ↗";      card.appendChild(image);      card.appendChild(heading);      card.appendChild(link);      booksContainer.appendChild(card);  });   /\* =====================================    SISTEMA DE ARTIGOS ===================================== \*/  const articlesContainer =     document.getElementById("articlesContainer");  const articleSearch =     document.getElementById("articleSearch");  const categoryFilter =     document.getElementById("categoryFilter");  let articles = [];   /\* =====================================    PARSER DE ARQUIVOS TXT ===================================== \*/  function parseArticle(text, filename) {      const raw = text.trim();      if (!raw) {         return null;     }      const lines = raw\.split(/\r?\n/);      const metadata = {         title: "",         category: "Geral",         description: ""     };      const hasMetadata = lines.some(line =>         /^(TITULO|CATEGORIA|DESCRICAO):/i.test(line.trim())     );      let content = raw;      if (hasMetadata) {          const titleLine = lines.find(line =>             /^TITULO:/i.test(line.trim())         );          const categoryLine = lines.find(line =>             /^CATEGORIA:/i.test(line.trim())         );          const descriptionLine = lines.find(line =>             /^DESCRICAO:/i.test(line.trim())         );          if (titleLine) {              metadata.title = titleLine                 .replace(/^TITULO:/i, "")                 .trim();          }          if (categoryLine) {              metadata.category = categoryLine                 .replace(/^CATEGORIA:/i, "")                 .trim() || "Geral";          }          if (descriptionLine) {              metadata.description = descriptionLine                 .replace(/^DESCRICAO:/i, "")                 .trim();          }          content = lines             .filter(line =>                 !/^(TITULO|CATEGORIA|DESCRICAO):/i.test(line.trim())             )             .join("\n")             .trim();      }      const filenameTitle = filename         .replace(/\\.txt$/i, "")         .replace(/[-\_]/g, " ")         .trim();      const title =         metadata.title ||         filenameTitle ||         "Artigo sem título";      const description =         metadata.description ||         content.replace(/\s+/g, " ").substring(0, 180) ||         "Artigo publicado por Adilson de Souza Filho.";      return {          title,          category: metadata.category,          description,          content,          filename      };  }   /\* =====================================    CRIAR CARTÃO DO ARTIGO ===================================== \*/  function createArticleCard(article) {      const card = document.createElement("article");      card.className =         "article-card border border-gray-200 p-7 bg-white";      const category = document.createElement("p");      category.className =         "text-xs uppercase tracking-widest text-gold mb-4";      category.textContent = article.category;      const title = document.createElement("h3");      title.className =         "font-serif text-2xl text-navy mb-4";      title.textContent = article.title;      const description = document.createElement("p");      description.className =         "text-muted leading-relaxed mb-6";      description.textContent = article.description;      const button = document.createElement("button");      button.className =         "text-sm font-semibold text-gold hover\:text-navy";      button.textContent = "CONTINUAR LENDO →";      const content = document.createElement("div");      content.className =         "article-content hidden border-t border-gray-200 pt-6 mt-6 text-ink";      content.textContent = article.content;      button.addEventListener("click", () => {          const isHidden = content.classList.contains("hidden");          content.classList.toggle("hidden");          button.textContent = isHidden             ? "FECHAR ARTIGO ↑"             : "CONTINUAR LENDO →";      });      card.appendChild(category);      card.appendChild(title);      card.appendChild(description);      card.appendChild(button);      card.appendChild(content);      return card;  }   /\* =====================================    ATUALIZAR CATEGORIAS ===================================== \*/  function updateCategories() {      const current = categoryFilter.value;      const categories = [...new Set(         articles.map(article => article.category)     )].sort();      categoryFilter.innerHTML = "";      const allOption = document.createElement("option");      allOption.value = "all";      allOption.textContent = "Todas as categorias";      categoryFilter.appendChild(allOption);      categories.forEach(category => {          const option = document.createElement("option");          option.value = category;          option.textContent = category;          categoryFilter.appendChild(option);      });      categoryFilter.value = categories.includes(current)         ? current         : "all";  }   /\* =====================================    RENDERIZAR ARTIGOS ===================================== \*/  function renderArticles() {      articlesContainer.innerHTML = "";      const search = articleSearch.value         .toLowerCase()         .trim();      const category = categoryFilter.value;      const filtered = articles.filter(article => {          const matchesSearch =              article.title.toLowerCase().includes(search) ||              article.description.toLowerCase().includes(search) ||              article.content.toLowerCase().includes(search);          const matchesCategory =             category === "all" ||             article.category === category;          return matchesSearch && matchesCategory;      });      if (filtered.length === 0) {          const message = document.createElement("p");          message.className =             "text-muted col-span-full py-10 text-center";          message.textContent = articles.length === 0             ? "Nenhum artigo válido foi encontrado. Verifique os arquivos TXT."             : "Nenhum artigo corresponde à sua pesquisa.";          articlesContainer.appendChild(message);          return;      }      filtered.forEach(article => {          articlesContainer.appendChild(             createArticleCard(article)         );      });  }   /\* =====================================    CARREGAR ARTIGOS DO GITHUB PAGES ===================================== \*/  async function loadArticles() {      articlesContainer.innerHTML = "";      const loading = document.createElement("p");      loading.className = "text-muted";      loading.textContent = "Carregando artigos...";      articlesContainer.appendChild(loading);      try {          const response = await fetch("./artigos/index.json", {             cache: "no-store"         });          if (!response.ok) {              throw new Error(                 \`Erro ao carregar index.json: HTTP ${response.status}\`             );          }          const files = await response.json();          if (!Array.isArray(files)) {              throw new Error(                 "O index.json precisa conter uma lista de arquivos TXT."             );          }          const loaded = await Promise.all(              files.map(async filename => {                  if (                     typeof filename !== "string" ||                     !filename.toLowerCase().endsWith(".txt") ||                     filename.includes("/") ||                     filename.includes("\\\\")                 ) {                      console.error("Nome de arquivo inválido:", filename);                      return null;                  }                  try {                      const fileResponse = await fetch(                         "./artigos/" + encodeURIComponent(filename),                         { cache: "no-store" }                     );                      if (!fileResponse.ok) {                          console.error(                             \`Erro ao carregar ${filename}: HTTP ${fileResponse.status}\`                         );                          return null;                      }                      const text = await fileResponse.text();                      return parseArticle(text, filename);                  } catch (error) {                      console.error(                         \`Erro no arquivo ${filename}:\`,                         error                     );                      return null;                  }              })          );          articles = loaded.filter(article =>             article && article.content.trim()         );          updateCategories();          renderArticles();          console.log(             \`${articles.length} artigo(s) carregado(s).\`         );      } catch (error) {          console.error("Erro ao carregar artigos:", error);          articlesContainer.innerHTML = "";          const message = document.createElement("p");          message.className =             "text-red-600 col-span-full";          message.textContent = error.message;          articlesContainer.appendChild(message);      }  }   /\* =====================================    PESQUISA E FILTROS ===================================== \*/  articleSearch.addEventListener("input", renderArticles);  categoryFilter.addEventListener("change", renderArticles);   /\* =====================================    INICIALIZAÇÃO ===================================== \*/  loadArticles();  \</script>
 
-/* =====================================
-   MENU MOBILE
-===================================== */
-
-const menuButton = document.getElementById("menuButton");
-const mobileNavigation = document.getElementById("mobileNavigation");
-
-menuButton.addEventListener("click", () => {
-
-    const isOpen = !mobileNavigation.classList.contains("hidden");
-
-    mobileNavigation.classList.toggle("hidden");
-
-    menuButton.setAttribute("aria-expanded", String(!isOpen));
-
-});
-
-mobileNavigation.querySelectorAll("a").forEach(link => {
-
-    link.addEventListener("click", () => {
-        mobileNavigation.classList.add("hidden");
-        menuButton.setAttribute("aria-expanded", "false");
-    });
-
-});
-
-
-/* =====================================
-   LIVROS
-===================================== */
-
-const books = [
-
-    "Interpretar Textos",
-    "Gênesis e a partícula de Deus",
-    "Espírito Santo: carisma e poder",
-    "Educar sob a ótica Cristã",
-    "Gênesis 1-2: mito ou saga",
-    "A Teologia da Criação sob a perspectiva da teologia de João Calvino e Karl Barth",
-    "De onde vem o mal?",
-    "Gênesis — Volume 1: A Saga da Criação na teologia de Karl Barth",
-    "Gênesis 1-2: É sobre Salvação? Barth e Ricoeur respondem",
-    "Criação: uma teologia filosófico-teológica — Escritos"
-
-];
-
-const booksContainer = document.getElementById("booksContainer");
-
-books.forEach((title, index) => {
-
-    const card = document.createElement("article");
-
-    card.className = "book-card";
-
-    const image = document.createElement("img");
-
-    image.src = `assets/${index + 1}.jpg`;
-
-    image.alt = `Capa de ${title}`;
-
-    image.className = "book-cover w-full bg-gray-100";
-
-    image.onerror = () => {
-        image.style.display = "none";
-    };
-
-    const heading = document.createElement("h3");
-
-    heading.className = "font-serif text-lg text-navy mt-4 mb-3";
-
-    heading.textContent = title;
-
-    const link = document.createElement("a");
-
-    link.href = "https://www.amazon.com.br/s?k=" +
-        encodeURIComponent(title + " Adilson de Souza Filho");
-
-    link.target = "_blank";
-
-    link.rel = "noopener noreferrer";
-
-    link.className = "text-xs font-semibold tracking-wider text-gold hover:text-navy";
-
-    link.textContent = "VER NA AMAZON ↗";
-
-    card.appendChild(image);
-    card.appendChild(heading);
-    card.appendChild(link);
-
-    booksContainer.appendChild(card);
-
-});
-
-
-/* =====================================
-   SISTEMA DE ARTIGOS
-===================================== */
-
-const articlesContainer = document.getElementById("articlesContainer");
-const articleSearch = document.getElementById("articleSearch");
-const categoryFilter = document.getElementById("categoryFilter");
-
-let articles = [];
-
-
-/* CONVERTER TXT EM ARTIGO */
-
-function parseArticle(text, filename, defaultCategory = "Geral") {
-
-    const raw = text.trim();
-
-    if (!raw) {
-        return null;
-    }
-
-    const lines = raw.split(/\r?\n/);
-
-    const metadata = {
-        title: "",
-        category: defaultCategory,
-        description: ""
-    };
-
-    const hasMetadata = lines.some(line =>
-        /^(TITULO|CATEGORIA|DESCRICAO):/i.test(line.trim())
-    );
-
-    let content = raw;
-
-    if (hasMetadata) {
-
-        const titleLine = lines.find(line =>
-            /^TITULO:/i.test(line.trim())
-        );
-
-        const categoryLine = lines.find(line =>
-            /^CATEGORIA:/i.test(line.trim())
-        );
-
-        const descriptionLine = lines.find(line =>
-            /^DESCRICAO:/i.test(line.trim())
-        );
-
-        if (titleLine) {
-            metadata.title = titleLine
-                .replace(/^TITULO:/i, "")
-                .trim();
-        }
-
-        if (categoryLine) {
-            metadata.category = categoryLine
-                .replace(/^CATEGORIA:/i, "")
-                .trim() || defaultCategory;
-        }
-
-        if (descriptionLine) {
-            metadata.description = descriptionLine
-                .replace(/^DESCRICAO:/i, "")
-                .trim();
-        }
-
-        content = lines
-            .filter(line =>
-                !/^(TITULO|CATEGORIA|DESCRICAO):/i.test(line.trim())
-            )
-            .join("\n")
-            .trim();
-
-    }
-
-    const filenameTitle = filename
-        .replace(/\.txt$/i, "")
-        .replace(/[-_]/g, " ")
-        .trim();
-
-    const title = metadata.title || filenameTitle || "Artigo sem título";
-
-    const description = metadata.description ||
-        content.replace(/\s+/g, " ").substring(0, 180) ||
-        "Artigo publicado por Adilson de Souza Filho.";
-
-    return {
-        title,
-        category: metadata.category,
-        description,
-        content,
-        filename
-    };
-
-}
-
-
-/* CRIAR ELEMENTO */
-
-function createArticleCard(article, index) {
-
-    const card = document.createElement("article");
-
-    card.className = "article-card border border-gray-200 p-7 bg-white";
-
-    const category = document.createElement("p");
-
-    category.className = "text-xs uppercase tracking-widest text-gold mb-4";
-
-    category.textContent = article.category;
-
-    const title = document.createElement("h3");
-
-    title.className = "font-serif text-2xl text-navy mb-4";
-
-    title.textContent = article.title;
-
-    const description = document.createElement("p");
-
-    description.className = "text-muted leading-relaxed mb-6";
-
-    description.textContent = article.description;
-
-    const button = document.createElement("button");
-
-    button.className = "text-sm font-semibold text-gold hover:text-navy";
-
-    button.textContent = "CONTINUAR LENDO →";
-
-    const content = document.createElement("div");
-
-    content.className = "article-content hidden border-t border-gray-200 pt-6 mt-6 text-ink";
-
-    content.textContent = article.content;
-
-    button.addEventListener("click", () => {
-
-        const isHidden = content.classList.contains("hidden");
-
-        content.classList.toggle("hidden");
-
-        button.textContent = isHidden
-            ? "FECHAR ARTIGO ↑"
-            : "CONTINUAR LENDO →";
-
-    });
-
-    card.appendChild(category);
-    card.appendChild(title);
-    card.appendChild(description);
-    card.appendChild(button);
-    card.appendChild(content);
-
-    return card;
-
-}
-
-
-/* ATUALIZAR FILTROS */
-
-function updateCategories() {
-
-    const current = categoryFilter.value;
-
-    const categories = [...new Set(
-        articles.map(article => article.category)
-    )].sort();
-
-    categoryFilter.innerHTML = "";
-
-    const allOption = document.createElement("option");
-
-    allOption.value = "all";
-    allOption.textContent = "Todas as categorias";
-
-    categoryFilter.appendChild(allOption);
-
-    categories.forEach(category => {
-
-        const option = document.createElement("option");
-
-        option.value = category;
-        option.textContent = category;
-
-        categoryFilter.appendChild(option);
-
-    });
-
-    categoryFilter.value = categories.includes(current)
-        ? current
-        : "all";
-
-}
-
-
-/* RENDERIZAR ARTIGOS */
-
-function renderArticles() {
-
-    articlesContainer.innerHTML = "";
-
-    const search = articleSearch.value.toLowerCase().trim();
-
-    const category = categoryFilter.value;
-
-    const filtered = articles.filter(article => {
-
-        const matchesSearch =
-            article.title.toLowerCase().includes(search) ||
-            article.description.toLowerCase().includes(search) ||
-            article.content.toLowerCase().includes(search);
-
-        const matchesCategory =
-            category === "all" || article.category === category;
-
-        return matchesSearch && matchesCategory;
-
-    });
-
-    if (filtered.length === 0) {
-
-        const message = document.createElement("p");
-
-        message.className = "text-muted col-span-full py-10 text-center";
-
-        message.textContent = articles.length === 0
-            ? "Nenhum artigo válido foi encontrado. Verifique os arquivos TXT."
-            : "Nenhum artigo corresponde à sua pesquisa.";
-
-        articlesContainer.appendChild(message);
-
-        return;
-
-    }
-
-    filtered.forEach((article, index) => {
-
-        articlesContainer.appendChild(
-            createArticleCard(article, index)
-        );
-
-    });
-
-}
-
-
-/* CARREGAR ARTIGOS DO INDEX.JSON */
-
-async function loadArticles() {
-
-    articlesContainer.innerHTML = `
-        <p class="text-muted">Carregando artigos...</p>
-    `;
-
-    try {
-
-        const response = await fetch("./artigos/index.json", {
-            cache: "no-store"
-        });
-
-        if (!response.ok) {
-
-            throw new Error(
-                `Não foi possível carregar artigos/index.json. HTTP ${response.status}`
-            );
-
-        }
-
-        const files = await response.json();
-
-        if (!Array.isArray(files)) {
-
-            throw new Error(
-                "O index.json precisa conter uma lista de nomes de arquivos."
-            );
-
-        }
-
-        if (files.some(filename =>
-            typeof filename !== "string" ||
-            !filename.toLowerCase().endsWith(".txt") ||
-            filename.includes("/") ||
-            filename.includes("\\")
-        )) {
-
-            throw new Error(
-                "O index.json contém um nome de arquivo inválido."
-            );
-
-        }
-
-        const loaded = await Promise.all(
-
-            files.map(async filename => {
-
-                try {
-
-                    const fileResponse = await fetch(
-                        "./artigos/" + encodeURIComponent(filename),
-                        { cache: "no-store" }
-                    );
-
-                    if (!fileResponse.ok) {
-
-                        console.error(
-                            `Erro ao carregar ${filename}: HTTP ${fileResponse.status}`
-                        );
-
-                        return null;
-
-                    }
-
-                    const text = await fileResponse.text();
-
-                    return parseArticle(text, filename);
-
-                } catch (error) {
-
-                    console.error(
-                        `Erro no arquivo ${filename}:`,
-                        error
-                    );
-
-                    return null;
-
-                }
-
-            })
-
-        );
-
-        articles = loaded.filter(article =>
-            article && article.content.trim()
-        );
-
-        updateCategories();
-
-        renderArticles();
-
-    } catch (error) {
-
-        console.error("Erro ao carregar artigos:", error);
-
-        articlesContainer.innerHTML = "";
-
-        const message = document.createElement("p");
-
-        message.className = "text-red-600 col-span-full";
-
-        message.textContent = error.message;
-
-        articlesContainer.appendChild(message);
-
-    }
-
-}
-
-
-/* =====================================
-   UPLOAD LOCAL DE TXT
-===================================== */
-
-const articleFiles = document.getElementById("articleFiles");
-const uploadButton = document.getElementById("uploadButton");
-const uploadCategory = document.getElementById("uploadCategory");
-const uploadStatus = document.getElementById("uploadStatus");
-
-uploadButton.addEventListener("click", async () => {
-
-    const files = Array.from(articleFiles.files);
-
-    if (files.length === 0) {
-
-        uploadStatus.textContent = "Selecione pelo menos um arquivo TXT.";
-
-        return;
-
-    }
-
-    let added = 0;
-
-    for (const file of files) {
-
-        if (!file.name.toLowerCase().endsWith(".txt")) {
-            continue;
-        }
-
-        try {
-
-            const text = await file.text();
-
-            const article = parseArticle(
-                text,
-                file.name,
-                uploadCategory.value
-            );
-
-            if (!article) {
-                continue;
-            }
-
-            const exists = articles.some(existing =>
-                existing.filename === article.filename
-            );
-
-            if (exists) {
-
-                uploadStatus.textContent =
-                    `O arquivo ${file.name} já foi carregado.`;
-
-                continue;
-
-            }
-
-            articles.push(article);
-
-            added++;
-
-        } catch (error) {
-
-            console.error("Erro ao ler arquivo:", error);
-
-        }
-
-    }
-
-    updateCategories();
-
-    renderArticles();
-
-    uploadStatus.textContent =
-        `${added} artigo(s) adicionado(s) à visualização local.`;
-
-    articleFiles.value = "";
-
-});
-
-
-/* PESQUISA E FILTROS */
-
-articleSearch.addEventListener("input", renderArticles);
-
-categoryFilter.addEventListener("change", renderArticles);
-
-
-/* INICIALIZAÇÃO */
-
-loadArticles();
-
-</script>
-
-</body>
-</html>
+\</body> \</html>
