@@ -1,23 +1,24 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Site oficial de Adilson de Souza Filho. Livros, artigos e reflexões sobre teologia, filosofia e educação.">
+
+<meta name="description" content="Site oficial de Adilson de Souza Filho. Livros, teologia, filosofia, educação e pesquisas.">
 <meta name="author" content="Adilson de Souza Filho">
-<meta name="theme-color" content="#14263d">
 
 <title>Adilson de Souza Filho | Autor</title>
 
 <style>
+
 :root {
     --navy: #14263d;
     --gold: #b99a62;
     --ink: #273344;
     --muted: #687586;
     --paper: #f7f5f0;
-    --white: #ffffff;
-    --line: #e7e1d6;
+    --white: #fff;
 }
 
 * {
@@ -26,44 +27,30 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 85px;
-    overflow-x: hidden;
 }
 
 body {
     margin: 0;
-    width: 100%;
-    overflow-x: hidden;
     font-family: Georgia, "Times New Roman", serif;
     color: var(--ink);
     background: var(--paper);
-    line-height: 1.7;
+    line-height: 1.6;
 }
 
-img {
-    max-width: 100%;
-}
-
-a {
-    -webkit-tap-highlight-color: transparent;
-}
+/* CABEÇALHO */
 
 header {
     background: var(--navy);
     color: white;
     position: sticky;
     top: 0;
-    z-index: 100;
+    z-index: 10;
     border-bottom: 3px solid var(--gold);
 }
 
-.wrap {
-    max-width: 1160px;
-    width: 100%;
-    margin: auto;
-}
-
 .nav {
+    max-width: 1120px;
+    margin: auto;
     padding: 15px 24px;
     display: flex;
     justify-content: space-between;
@@ -72,117 +59,107 @@ header {
 }
 
 .brand {
-    font-size: 1.08rem;
-    letter-spacing: .07em;
+    font-size: 1.1rem;
+    letter-spacing: .08em;
     text-transform: uppercase;
-    text-decoration: none;
-    color: white;
 }
 
 .brand small {
     display: block;
     color: #d6c39f;
-    font: 10px Arial, sans-serif;
-    letter-spacing: .18em;
-    margin-top: 4px;
+    font: .65rem Arial, sans-serif;
+    letter-spacing: .2em;
+    margin-top: 3px;
 }
 
 nav {
     display: flex;
-    gap: 20px;
+    gap: 22px;
     flex-wrap: wrap;
 }
 
 nav a {
-    color: white;
+    color: #fff;
     text-decoration: none;
-    font: 12px Arial, sans-serif;
+    font: .85rem Arial, sans-serif;
 }
 
 nav a:hover {
     color: #e4c98f;
 }
 
-.menu {
-    display: none;
-    background: none;
-    border: 1px solid #8995a3;
-    color: white;
-    padding: 7px 10px;
-    font-size: 19px;
-    cursor: pointer;
-}
+/* DESTAQUE PRINCIPAL */
 
 .hero {
     background:
-        linear-gradient(115deg, rgba(15,34,56,.98), rgba(27,49,72,.9)),
+        linear-gradient(115deg, rgba(15,34,56,.97), rgba(27,49,72,.88)),
         radial-gradient(circle at 80% 30%, #6b6b62, transparent 45%);
     color: white;
     padding: 105px 24px 110px;
 }
 
-.eyebrow,
-.kicker {
-    font: 11px Arial, sans-serif;
-    letter-spacing: .22em;
+.hero-inner {
+    max-width: 1120px;
+    margin: auto;
+}
+
+.eyebrow {
+    font: .75rem Arial, sans-serif;
+    letter-spacing: .24em;
     text-transform: uppercase;
-    color: #c5a66c;
+    color: #dfc58e;
 }
 
 h1 {
-    font-size: clamp(2.6rem, 6vw, 5rem);
+    font-size: clamp(2.5rem, 6vw, 4.8rem);
     line-height: 1.05;
     font-weight: normal;
-    max-width: 800px;
+    max-width: 780px;
     margin: 18px 0;
 }
 
 .hero p {
     font-size: 1.2rem;
     color: #e2e7ec;
-    max-width: 680px;
+    max-width: 650px;
 }
 
-.button {
+.btn {
     display: inline-block;
-    margin: 20px 10px 0 0;
-    padding: 13px 21px;
+    margin-top: 20px;
+    padding: 13px 22px;
     background: var(--gold);
-    color: var(--navy);
+    color: #14263d;
     text-decoration: none;
-    font: bold 11px Arial, sans-serif;
-    letter-spacing: .08em;
-    border: none;
-    cursor: pointer;
+    font: bold .82rem Arial, sans-serif;
+    letter-spacing: .06em;
+    border-radius: 2px;
 }
 
-.button:hover {
+.btn:hover {
     background: #d2b77f;
 }
 
-.button.secondary {
-    background: transparent;
-    color: white;
-    border: 1px solid #c3ccd5;
-}
+/* SEÇÕES */
 
 section {
-    max-width: 1160px;
+    max-width: 1120px;
     margin: auto;
     padding: 76px 24px;
 }
 
-.section-head {
-    max-width: 760px;
-    margin-bottom: 32px;
+.section-kicker {
+    font: .72rem Arial, sans-serif;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: #9a7c47;
 }
 
 h2 {
-    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-size: 2.3rem;
     font-weight: normal;
     color: var(--navy);
-    line-height: 1.15;
-    margin: 8px 0 18px;
+    margin: 8px 0 24px;
 }
 
 .intro {
@@ -191,57 +168,65 @@ h2 {
     font-size: 1.08rem;
 }
 
-/* LIVROS */
+/* CATÁLOGO DE LIVROS */
 
 .books {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 22px;
+    margin-top: 34px;
 }
 
 .book {
     background: white;
-    border: 1px solid var(--line);
-    padding: 18px;
-    min-width: 0;
+    border: 1px solid #e7e1d6;
+    padding: 25px;
+    min-height: 350px;
     display: flex;
     flex-direction: column;
     box-shadow: 0 8px 24px #172b3b0b;
-    transition: .25s;
+    transition: transform .3s, box-shadow .3s;
 }
 
-.book:hover,
-.article:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 30px #172b3b16;
+.book:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px #172b3b18;
 }
 
-.cover {
+.book-link {
+    display: block;
+    text-decoration: none;
+}
+
+.cover-img {
     width: 100%;
-    height: 230px;
+    height: 280px;
     object-fit: contain;
     display: block;
-    background: white;
-    margin-bottom: 17px;
+    background: #fff;
+    margin-bottom: 20px;
 }
 
 .book h3 {
-    font-size: 1.05rem;
+    font-size: 1.2rem;
     line-height: 1.3;
     color: var(--navy);
     margin: 0 0 18px;
-    overflow-wrap: anywhere;
 }
 
-.buy {
+.book .buy-link {
     margin-top: auto;
     color: #8a6d3b;
-    font: bold 11px Arial, sans-serif;
+    font: bold .78rem Arial, sans-serif;
     text-decoration: none;
     letter-spacing: .06em;
 }
 
-/* ARTIGOS */
+.book .buy-link:hover {
+    color: var(--navy);
+}
+
+/* ÁREAS DE CONHECIMENTO */
 
 .band {
     background: #eae6dd;
@@ -252,84 +237,17 @@ h2 {
     padding-bottom: 65px;
 }
 
-.articles {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
-}
-
-.article {
-    background: white;
-    border: 1px solid var(--line);
-    padding: 26px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 8px 24px #172b3b0b;
-    transition: .25s;
-}
-
-.article .category {
-    font: 10px Arial, sans-serif;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    color: #987744;
-}
-
-.article h3 {
-    font-size: 1.35rem;
-    line-height: 1.3;
-    color: var(--navy);
-    margin: 12px 0;
-    overflow-wrap: anywhere;
-}
-
-.article p {
-    color: var(--muted);
-    font-size: .98rem;
-}
-
-.read-button {
-    display: inline-block;
-    align-self: flex-start;
-    margin-top: auto;
-    padding: 12px 0 0;
-    background: none;
-    border: none;
-    border-top: 1px solid var(--line);
-    width: 100%;
-    text-align: left;
-    cursor: pointer;
-    color: #8a6d3b;
-    font: bold 11px Arial, sans-serif;
-    letter-spacing: .06em;
-}
-
-.read-button:hover {
-    color: var(--navy);
-}
-
-.empty-articles {
-    grid-column: 1 / -1;
-    padding: 30px;
-    background: white;
-    color: var(--muted);
-    text-align: center;
-}
-
-/* ÁREAS */
-
 .areas {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+    margin-top: 28px;
 }
 
 .area {
-    padding: 23px;
-    background: white;
+    padding: 22px;
+    background: #fff;
     border-top: 3px solid var(--gold);
-    min-width: 0;
 }
 
 .area h3 {
@@ -338,12 +256,12 @@ h2 {
 }
 
 .area p {
-    font: 14px/1.6 Arial, sans-serif;
+    font: .9rem Arial, sans-serif;
     color: var(--muted);
     margin: 0;
 }
 
-/* AUTOR */
+/* SOBRE O AUTOR */
 
 .about {
     display: grid;
@@ -355,7 +273,7 @@ h2 {
 .quote {
     padding: 35px;
     background: var(--navy);
-    color: white;
+    color: #fff;
     font-size: 1.45rem;
     line-height: 1.4;
     border-left: 5px solid var(--gold);
@@ -364,7 +282,7 @@ h2 {
 .quote small {
     display: block;
     margin-top: 18px;
-    font: 10px Arial, sans-serif;
+    font: .72rem Arial, sans-serif;
     color: #d6c39f;
     letter-spacing: .12em;
 }
@@ -376,7 +294,7 @@ footer {
     color: #d9e0e7;
     padding: 35px 24px;
     text-align: center;
-    font: 12px Arial, sans-serif;
+    font: .82rem Arial, sans-serif;
 }
 
 footer a {
@@ -384,346 +302,441 @@ footer a {
     text-decoration: none;
 }
 
-.backtop {
-    display: inline-block;
-    margin-top: 15px;
-}
-
 /* RESPONSIVIDADE */
 
-@media (max-width: 950px) {
-    .books {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+@media(max-width:700px) {
 
-    .articles {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .areas {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 760px) {
     .nav {
-        flex-wrap: wrap;
-        padding: 13px 18px;
-    }
-
-    .brand {
-        font-size: 15px;
-    }
-
-    .menu {
-        display: block;
-        margin-left: auto;
+        align-items: flex-start;
+        flex-direction: column;
     }
 
     nav {
-        display: none;
-        width: 100%;
-        flex-direction: column;
         gap: 13px;
-        padding: 12px 0;
-    }
-
-    nav.open {
-        display: flex;
-    }
-
-    nav a {
-        padding: 5px 0;
     }
 
     .hero {
-        padding: 75px 20px;
-    }
-
-    .hero h1 {
-        font-size: clamp(2.2rem, 9vw, 3.5rem);
-        overflow-wrap: anywhere;
-    }
-
-    .hero p {
-        font-size: 16px;
-    }
-
-    section {
-        padding: 55px 18px;
-    }
-
-    .band section {
-        padding-top: 55px;
-        padding-bottom: 55px;
-    }
-
-    .books {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px;
-    }
-
-    .book {
-        padding: 12px;
-    }
-
-    .cover {
-        height: 190px;
-    }
-
-    .book h3 {
-        font-size: 14px;
-    }
-
-    .articles {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 16px;
-    }
-
-    .article {
-        padding: 22px;
-    }
-
-    .article h3 {
-        font-size: 21px;
-    }
-
-    .areas {
-        grid-template-columns: minmax(0, 1fr);
+        padding: 75px 24px;
     }
 
     .about {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 28px;
+        grid-template-columns: 1fr;
     }
 
-    .quote {
-        padding: 26px;
-        font-size: 1.25rem;
-    }
-}
-
-@media (max-width: 380px) {
-    .books {
-        grid-template-columns: minmax(0, 1fr);
+    section {
+        padding: 55px 22px;
     }
 
-    .cover {
+    .cover-img {
         height: 260px;
     }
 
-    .hero .button {
-        display: block;
-        width: 100%;
-        text-align: center;
-        margin-right: 0;
-    }
 }
+
 </style>
 </head>
 
 <body>
 
+<!-- CABEÇALHO -->
+
 <header>
-    <div class="nav wrap">
 
-        <a class="brand" href="#inicio">
-            Adilson de Souza Filho
-            <small>Autor · Teologia · Filosofia · Educação</small>
-        </a>
+<div class="nav">
 
-        <button class="menu"
-                aria-label="Abrir menu"
-                aria-expanded="false"
-                onclick="toggleMenu(this)">
-            ☰
-        </button>
-
-        <nav id="navigation">
-            <a href="#inicio">Início</a>
-            <a href="#livros">Livros</a>
-            <a href="#artigos">Artigos</a>
-            <a href="#temas">Áreas</a>
-            <a href="#autor">O autor</a>
-        </nav>
-
+    <div class="brand">
+        Adilson de Souza Filho
+        <small>Autor · Teologia · Filosofia · Educação</small>
     </div>
+
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#livros">Livros</a>
+        <a href="#temas">Áreas</a>
+        <a href="#autor">O autor</a>
+    </nav>
+
+</div>
+
 </header>
 
 <main>
 
-    <!-- INÍCIO -->
+<!-- PÁGINA INICIAL -->
 
-    <div class="hero" id="inicio">
-        <div class="wrap">
+<div class="hero" id="inicio">
 
-            <div class="eyebrow">
-                Pensamento, fé e conhecimento
-            </div>
+<div class="hero-inner">
 
-            <h1>Ideias que provocam diálogo e reflexão.</h1>
-
-            <p>
-                Um espaço dedicado a livros, artigos e estudos nas
-                interfaces entre teologia, filosofia, educação e cultura.
-            </p>
-
-            <a class="button" href="#livros">
-                CONHEÇA AS PUBLICAÇÕES
-            </a>
-
-            <a class="button secondary" href="#artigos">
-                LEIA OS ARTIGOS
-            </a>
-
-        </div>
+    <div class="eyebrow">
+        Pensamento, fé e conhecimento
     </div>
 
-    <!-- LIVROS -->
+    <h1>
+        Ideias que provocam diálogo e reflexão.
+    </h1>
 
-    <section id="livros">
+    <p>
+        Um espaço dedicado a livros, estudos e reflexões
+        nas interfaces entre teologia, filosofia,
+        educação e cultura.
+    </p>
 
-        <div class="section-head">
+    <a class="btn" href="#livros">
+        CONHEÇA AS PUBLICAÇÕES
+    </a>
 
-            <div class="kicker">Biblioteca do autor</div>
+</div>
 
-            <h2>Livros e publicações</h2>
+</div>
 
-            <p class="intro">
-                Conheça as publicações de Adilson de Souza Filho.
+<!-- LIVROS -->
+
+<section id="livros">
+
+    <div class="section-kicker">
+        Biblioteca do autor
+    </div>
+
+    <h2>Livros e publicações</h2>
+
+    <p class="intro">
+        Conheça as publicações de Adilson de Souza Filho.
+        Obras que abordam questões teológicas, filosóficas,
+        educacionais e culturais.
+    </p>
+
+    <div class="books">
+
+        <!-- LIVRO 1 -->
+
+        <article class="book">
+
+            <a class="book-link"
+               href="https://www.amazon.com.br/interpretar-textos-Adilson-Souza-Filho-ebook/dp/B0HMMGFKM4"
+               target="_blank" rel="noopener">
+
+                <img class="cover-img"
+                     src="assets/1.jpg"
+                     alt="Capa do livro Interpretar Textos">
+
+            </a>
+
+            <h3>Interpretar Textos</h3>
+
+            <a class="buy-link"
+               href="https://www.amazon.com.br/interpretar-textos-Adilson-Souza-Filho-ebook/dp/B0HMMGFKM4"
+               target="_blank" rel="noopener">
+                COMPRAR NA AMAZON ↗
+            </a>
+
+        </article>
+
+        <!-- LIVRO 2 -->
+
+        <article class="book">
+
+            <a class="book-link"
+               href="https://www.amazon.com.br/s?k=G%C3%AAnesis+e+a+part%C3%ADcula+de+Deus+Adilson+de+Souza+Filho"
+               target="_blank" rel="noopener">
+
+                <img class="cover-img"
+                     src="assets/2.jpg"
+                     alt="Capa do livro Gênesis e a partícula de Deus">
+
+            </a>
+
+            <h3>Gênesis e a partícula de Deus</h3>
+
+            <a class="buy-link"
+               href="https://www.amazon.com.br/s?k=G%C3%AAnesis+e+a+part%C3%ADcula+de+Deus+Adilson+de+Souza+Filho"
+               target="_blank" rel="noopener">
+                COMPRAR NA AMAZON ↗
+            </a>
+
+        </article>
+
+        <!-- LIVRO 3 -->
+
+        <article class="book">
+
+            <a class="book-link"
+               href="https://www.amazon.com.br/s?k=Esp%C3%ADrito+Santo+carisma+e+poder+Adilson+de+Souza+Filho"
+               target="_blank" rel="noopener">
+
+                <img class="cover-img"
+                     src="assets/3.jpg"
+                     alt="Capa do livro Espírito Santo: carisma e poder">
+
+            </a>
+
+            <h3>Espírito Santo: carisma e poder</h3>
+
+            <a class="buy-link"
+               href="https://www.amazon.com.br/s?k=Esp%C3%ADrito+Santo+carisma+e+poder+Adilson+de+Souza+Filho"
+               target="_blank" rel="noopener">
+                COMPRAR NA AMAZON ↗
+            </a>
+
+        </article>
+
+        <!-- LIVRO 4 -->
+
+        <article class="book">
+
+            <a class="book-link"
+               href="https://www.amazon.com.br/s?k=Educar+sob+a+%C3%B3tica+Crist%C3%A3+Adilson+de+Souza+Filho"
+               target="_blank" rel="noopener">
+
+                <img class="cover-img"
+                     src="assets/4.jpg"
+                     alt="Capa do livro Educar sob a ótica Cristã">
+
+            </a>
+
+            <h3>Educar sob a ótica Cristã</h3>
+
+            <a class="buy-link"
+               href="https://www.amazon.com.br/s?k=Educar+sob+a+%C3%B3tica+Crist%C3%A3+Adilson+de+Souza+Filho"
+               target="_blank" rel="noopener">
+                COMPRAR NA AMAZON ↗
+            </a>
+
+        </article>
+
+        <!-- LIVRO 5 -->
+
+        <article class="book">
+
+            <a class="book-link"
+               href="https://www.amazon.com.br/s?k=G%C3%AAnesis+1-2+mito+ou+saga+Adilson+de+Souza+Filho"
+               target="_blank" rel="noopener">
+
+                <img class="cover-img"
+                     src="assets/5.jpg"
+                     alt="Capa do livro Gênesis 1-2: mito ou saga">
+
+            </a>
+
+            <h3>Gênesis 1-2: mito ou saga</h3>
+
+            <a class="buy-link"
+               href="https://www.amazon.com.br/s?k=G%C3%AAnesis+1-2+mito+ou+saga+Adilson+de+Souza+Filho"
+               target="_blank" rel="noopener">
+                COMPRAR NA AMAZON ↗
+            </a>
+
+        </article>
+
+        <!-- LIVRO 6 -->
+
+        <article class="book">
+
+            <a class="book-link"
+               href="https://www.amazon.com.br/Teologia-Cria%C3%A7%C3%A3o-perspectiva-teologia-Calvino-ebook/dp/B0HDGZFWMP"
+               target="_blank" rel="noopener">
+
+                <img class="cover-img"
+                     src="assets/6.jpg"
+                     alt="Capa do livro A Teologia da Criação sob a perspectiva da teologia de João Calvino e Karl Barth">
+
+            </a>
+
+            <h3>
+                A Teologia da Criação sob a perspectiva
+                da teologia de João Calvino e Karl Barth
+            </h3>
+
+            <a class="buy-link"
+               href="https://www.amazon.com.br/Teologia-Cria%C3%A7%C3%A3o-perspectiva-teologia-Calvino-ebook/dp/B0HDGZFWMP"
+               target="_blank" rel="noopener">
+                COMPRAR NA AMAZON ↗
+            </a>
+
+        </article>
+
+        <!-- LIVRO 7 -->
+
+        <article class="book">
+
+            <a class="book-link"
+               href="https://www.amazon.com.br/onde-vem-Adilson-Souza-Filho-ebook/dp/B0HDBTDL3Q"
+               target="_blank" rel="noopener">
+
+                <img class="cover-img"
+                     src="assets/7.jpg"
+                     alt="Capa do livro De onde vem o mal?">
+
+            </a>
+
+            <h3>De onde vem o mal?</h3>
+
+            <a class="buy-link"
+               href="https://www.amazon.com.br/onde-vem-Adilson-Souza-Filho-ebook/dp/B0HDBTDL3Q"
+               target="_blank" rel="noopener">
+                COMPRAR NA AMAZON ↗
+            </a>
+
+        </article>
+
+        <!-- LIVRO 8 -->
+
+        <article class="book">
+
+            <a class="book-link"
+               href="https://www.amazon.com.br/s?k=Adilson+de+Souza+Filho+G%C3%AAnesis+volume+1"
+               target="_blank" rel="noopener">
+
+                <img class="cover-img"
+                     src="assets/8.jpg"
+                     alt="Capa do livro Gênesis volume 1">
+
+            </a>
+
+            <h3>Gênesis — Volume 1: A Saga da Criação na teologia de Karl Barth</h3>
+
+            <a class="buy-link"
+               href="https://www.amazon.com.br/s?k=Adilson+de+Souza+Filho+G%C3%AAnesis+volume+1"
+               target="_blank" rel="noopener">
+                COMPRAR NA AMAZON ↗
+            </a>
+
+        </article>
+
+        <!-- LIVRO 9 -->
+
+        <article class="book">
+
+            <a class="book-link"
+               href="https://www.amazon.com.br/dp/B0HTXFSK9G"
+               target="_blank" rel="noopener">
+
+                <img class="cover-img"
+                     src="assets/9.jpg"
+                     alt="Capa do livro Gênesis 1-2: É sobre Salvação?">
+
+            </a>
+
+            <h3>Gênesis 1-2: É sobre Salvação? Barth e Ricoeur respondem</h3>
+
+            <a class="buy-link"
+               href="https://www.amazon.com.br/dp/B0HTXFSK9G"
+               target="_blank" rel="noopener">
+                COMPRAR NA AMAZON ↗
+            </a>
+
+        </article>
+
+        <!-- LIVRO 10 REMOVIDO DA VITRINE -->
+        <!-- assets/10.jpg permanece na pasta assets -->
+
+    </div>
+
+    <p style="margin-top:28px">
+
+        <a class="btn"
+           href="https://www.amazon.com.br/s?k=adilson+de+souza+filho"
+           target="_blank" rel="noopener">
+
+            VER TODOS OS LIVROS NA AMAZON
+
+        </a>
+
+    </p>
+
+</section>
+
+<!-- TEMAS E PESQUISAS -->
+
+<div class="band">
+
+<section id="temas">
+
+    <div class="section-kicker">
+        Campos de reflexão
+    </div>
+
+    <h2>Temas e pesquisas</h2>
+
+    <div class="areas">
+
+        <div class="area">
+            <h3>Teologia</h3>
+            <p>
+                Teologia sistemática, teologia reformada,
+                criação e pensamento cristão.
             </p>
-
         </div>
 
-        <div class="books" id="booksGrid"></div>
+        <div class="area">
+            <h3>Filosofia</h3>
+            <p>
+                Hermenêutica, linguagem e diálogo
+                com a tradição filosófica.
+            </p>
+        </div>
 
-        <p style="margin-top:28px">
-            <a class="button"
-               href="https://www.amazon.com.br/s?k=adilson+de+souza+filho"
-               target="_blank"
-               rel="noopener">
-                VER TODOS OS LIVROS NA AMAZON
-            </a>
+        <div class="area">
+            <h3>Educação</h3>
+            <p>
+                Educação cristã, formação,
+                ensino e práticas educativas.
+            </p>
+        </div>
+
+        <div class="area">
+            <h3>História</h3>
+            <p>
+                História do pensamento cristão
+                e história das ideias.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+<!-- SOBRE O AUTOR -->
+
+<section id="autor" class="about">
+
+    <div>
+
+        <div class="section-kicker">
+            Trajetória intelectual
+        </div>
+
+        <h2>Sobre o autor</h2>
+
+        <p class="intro">
+            Adilson de Souza Filho desenvolve trabalhos
+            e publicações nas áreas de Teologia,
+            Ciências da Religião, História e Filosofia hermenêutica.
+            Sua produção propõe diálogos entre a tradição
+            teológica, a cultura e os desafios contemporâneos.
         </p>
 
-    </section>
-
-    <!-- ARTIGOS -->
-
-    <div class="band">
-
-        <section id="artigos">
-
-            <div class="section-head">
-
-                <div class="kicker">Leitura e reflexão</div>
-
-                <h2>Artigos</h2>
-
-                <p class="intro">
-                    Textos para aprofundar ideias, estabelecer conexões
-                    e estimular o diálogo.
-                </p>
-
-            </div>
-
-            <div class="articles" id="articlesGrid">
-
-                <div class="empty-articles">
-                    Carregando artigos...
-                </div>
-
-            </div>
-
-        </section>
+        <p class="intro">
+            Este espaço reúne suas publicações,
+            pesquisas e conteúdos formativos.
+        </p>
 
     </div>
 
-    <!-- TEMAS -->
+    <div class="quote">
 
-    <div class="band" id="temas">
+        “O conhecimento cresce quando diferentes
+        campos de pensamento entram em diálogo.”
 
-        <section>
-
-            <div class="kicker">Campos de reflexão</div>
-
-            <h2>Temas e pesquisas</h2>
-
-            <div class="areas">
-
-                <div class="area">
-                    <h3>Teologia</h3>
-                    <p>
-                        Teologia sistemática, teologia reformada,
-                        criação e pensamento cristão.
-                    </p>
-                </div>
-
-                <div class="area">
-                    <h3>Filosofia</h3>
-                    <p>
-                        Hermenêutica, linguagem e diálogo
-                        com a tradição filosófica.
-                    </p>
-                </div>
-
-                <div class="area">
-                    <h3>Educação</h3>
-                    <p>
-                        Educação cristã, formação,
-                        ensino e práticas educativas.
-                    </p>
-                </div>
-
-                <div class="area">
-                    <h3>História</h3>
-                    <p>
-                        História do pensamento cristão
-                        e história das ideias.
-                    </p>
-                </div>
-
-            </div>
-
-        </section>
+        <small>
+            TEOLOGIA · FILOSOFIA · EDUCAÇÃO
+        </small>
 
     </div>
 
-    <!-- SOBRE O AUTOR -->
-
-    <section id="autor" class="about">
-
-        <div>
-
-            <div class="kicker">Trajetória intelectual</div>
-
-            <h2>Sobre o autor</h2>
-
-            <p class="intro">
-                Adilson de Souza Filho desenvolve trabalhos e publicações
-                nas áreas de Teologia, Ciências da Religião, História
-                e Filosofia hermenêutica. Sua produção propõe diálogos
-                entre a tradição teológica, a cultura e os desafios
-                contemporâneos.
-            </p>
-
-            <p class="intro">
-                Este espaço reúne suas publicações, artigos,
-                pesquisas e conteúdos formativos.
-            </p>
-
-        </div>
-
-        <div class="quote">
-
-            “O conhecimento cresce quando diferentes campos
-            de pensamento entram em diálogo.”
-
-            <small>TEOLOGIA · FILOSOFIA · EDUCAÇÃO</small>
-
-        </div>
-
-    </section>
+</section>
 
 </main>
 
@@ -731,622 +744,16 @@ footer a {
 
 <footer>
 
-    © <span id="year"></span> Adilson de Souza Filho · Site do autor
+    © 2027 Adilson de Souza Filho · Site do autor
 
     <br><br>
 
     <a href="https://www.amazon.com.br/s?k=adilson+de+souza+filho"
-       target="_blank"
-       rel="noopener">
+       target="_blank" rel="noopener">
         Publicações na Amazon
     </a>
 
-    <br>
-
-    <a class="backtop" href="#inicio">
-        Voltar ao topo ↑
-    </a>
-
 </footer>
-
-<script>
-/* MENU MOBILE */
-
-function toggleMenu(button) {
-    const nav = document.getElementById("navigation");
-    const opened = nav.classList.toggle("open");
-
-    button.setAttribute("aria-expanded", opened);
-}
-
-document.querySelectorAll("#navigation a").forEach(link => {
-    link.addEventListener("click", () => {
-        document.getElementById("navigation").classList.remove("open");
-
-        document.querySelector(".menu")
-            .setAttribute("aria-expanded", "false");
-    });
-});
-
-/* ANO AUTOMÁTICO */
-
-document.getElementById("year").textContent =
-    new Date().getFullYear();
-
-/* LIVROS */
-
-const books = [
-    "Interpretar Textos",
-    "Gênesis e a partícula de Deus",
-    "Espírito Santo: carisma e poder",
-    "Educar sob a ótica Cristã",
-    "Gênesis 1-2: mito ou saga",
-    "A Teologia da Criação sob a perspectiva da teologia de João Calvino e Karl Barth",
-    "De onde vem o mal?",
-    "Gênesis 1-2: É sobre Salvação? Barth e Ricoeur respondem",
-    "Criação: uma teologia filosófico-teológica — Escritos"
-];
-
-const booksGrid = document.getElementById("booksGrid");
-
-books.forEach((title, index) => {
-
-    const number = index + 1;
-
-    const amazonURL =
-        "https://www.amazon.com.br/s?" +
-        "k=" + encodeURIComponent(title + " Adilson de Souza Filho");
-
-    const card = document.createElement("article");
-    card.className = "book";
-
-    const coverLink = document.createElement("a");
-    coverLink.href = amazonURL;
-    coverLink.target = "_blank";
-    coverLink.rel = "noopener";
-
-    const cover = document.createElement("img");
-    cover.className = "cover";
-    cover.src = `assets/${number}.jpg`;
-    cover.alt = `Capa de ${title}`;
-    cover.loading = "lazy";
-
-    cover.onerror = () => {
-        cover.style.display = "none";
-    };
-
-    coverLink.appendChild(cover);
-
-    const heading = document.createElement("h3");
-    heading.textContent = title;
-
-    const buy = document.createElement("a");
-    buy.className = "buy";
-    buy.href = amazonURL;
-    buy.target = "_blank";
-    buy.rel = "noopener";
-    buy.textContent = "VER NA AMAZON ↗";
-
-    card.append(coverLink, heading, buy);
-    booksGrid.appendChild(card);
-
-});
-
-/* SEGURANÇA: ESCAPAR HTML */
-
-function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-    })[char]);
-}
-
-/* LEITURA DOS ARQUIVOS TXT */
-
-function parseArticle(filename, rawText) {
-
-    let title = filename
-        .replace(/\.txt$/i, "")
-        .replace(/[_-]+/g, " ")
-        .trim();
-
-    let category = "Geral";
-    let description = "";
-    let content = rawText.trim();
-
-    const lines = content.split(/\r?\n/);
-
-    let metadataFound = false;
-    let contentStart = 0;
-
-    for (let i = 0; i < lines.length; i++) {
-
-        const line = lines[i].trim();
-
-        if (/^TITULO:/i.test(line)) {
-            title = line.replace(/^TITULO:/i, "").trim();
-            metadataFound = true;
-            contentStart = i + 1;
-        }
-
-        else if (/^CATEGORIA:/i.test(line)) {
-            category = line.replace(/^CATEGORIA:/i, "").trim();
-            metadataFound = true;
-            contentStart = i + 1;
-        }
-
-        else if (/^DESCRICAO:/i.test(line)) {
-            description = line.replace(/^DESCRICAO:/i, "").trim();
-            metadataFound = true;
-            contentStart = i + 1;
-        }
-
-        else if (metadataFound && line === "") {
-            contentStart = i + 1;
-            break;
-        }
-
-        else if (metadataFound) {
-            contentStart = i;
-            break;
-        }
-    }
-
-    if (metadataFound) {
-        content = lines.slice(contentStart).join("\n").trim();
-    }
-
-    if (!description) {
-        description = content
-            .replace(/\s+/g, " ")
-            .slice(0, 180);
-
-        if (content.length > 180) {
-            description += "...";
-        }
-    }
-
-    return {
-        title,
-        category: category || "Geral",
-        description,
-        content
-    };
-}
-
-/* ABRIR ARTIGO EM NOVA ABA */
-
-function openArticle(article) {
-
-    const articleWindow = window.open("about:blank", "_blank");
-
-    if (!articleWindow) {
-        alert("Permita a abertura de novas abas para ler o artigo.");
-        return;
-    }
-
-    const safeTitle = escapeHTML(article.title);
-    const safeCategory = escapeHTML(article.category);
-    const safeContent = escapeHTML(article.content);
-
-    const documentContent = `
-<!DOCTYPE html>
-<html lang="pt-BR">
-
-<head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
-
-<meta name="theme-color" content="#14263d">
-
-<title>${safeTitle} | Adilson de Souza Filho</title>
-
-<style>
-
-:root {
-    --navy: #14263d;
-    --gold: #b99a62;
-    --ink: #273344;
-    --muted: #687586;
-    --paper: #f7f5f0;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-html {
-    width: 100%;
-    overflow-x: hidden;
-}
-
-body {
-    margin: 0;
-    width: 100%;
-    min-width: 0;
-    overflow-x: hidden;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: Georgia, "Times New Roman", serif;
-    line-height: 1.8;
-}
-
-header {
-    background: var(--navy);
-    color: white;
-    border-bottom: 3px solid var(--gold);
-    padding: 20px;
-}
-
-.header-inner {
-    max-width: 900px;
-    margin: auto;
-}
-
-.brand {
-    color: white;
-    text-decoration: none;
-    font-size: 20px;
-    letter-spacing: .04em;
-}
-
-.subtitle {
-    color: #d6c39f;
-    font: 11px Arial, sans-serif;
-    letter-spacing: .12em;
-    margin-top: 5px;
-}
-
-main {
-    width: 100%;
-    max-width: 900px;
-    margin: auto;
-    padding: 55px 24px;
-}
-
-.back {
-    display: inline-block;
-    margin-bottom: 28px;
-    color: #8a6d3b;
-    text-decoration: none;
-    font: bold 12px Arial, sans-serif;
-}
-
-.paper {
-    background: white;
-    border: 1px solid #e7e1d6;
-    padding: 55px;
-    box-shadow: 0 8px 30px #172b3b0b;
-    min-width: 0;
-}
-
-.category {
-    color: #987744;
-    text-transform: uppercase;
-    letter-spacing: .16em;
-    font: 11px Arial, sans-serif;
-    margin-bottom: 18px;
-}
-
-h1 {
-    color: var(--navy);
-    font-weight: normal;
-    font-size: clamp(30px, 5vw, 48px);
-    line-height: 1.2;
-    margin: 0;
-    overflow-wrap: anywhere;
-}
-
-.separator {
-    width: 65px;
-    height: 4px;
-    background: var(--gold);
-    margin: 30px 0;
-}
-
-.content {
-    font-size: 19px;
-    line-height: 1.95;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    word-break: normal;
-}
-
-.signature {
-    border-top: 1px solid #e7e1d6;
-    margin-top: 55px;
-    padding-top: 25px;
-}
-
-.signature strong {
-    display: block;
-    color: var(--navy);
-    font-size: 19px;
-    font-weight: normal;
-}
-
-.signature small {
-    color: var(--muted);
-    font: 11px Arial, sans-serif;
-}
-
-footer {
-    background: #101f31;
-    color: #d9e0e7;
-    text-align: center;
-    padding: 30px 20px;
-    font: 12px Arial, sans-serif;
-}
-
-footer a {
-    color: #e2c78d;
-    text-decoration: none;
-}
-
-@media(max-width: 600px) {
-
-    header {
-        padding: 16px;
-    }
-
-    .brand {
-        font-size: 17px;
-    }
-
-    .subtitle {
-        font-size: 9px;
-        letter-spacing: .08em;
-    }
-
-    main {
-        padding: 28px 12px;
-    }
-
-    .paper {
-        padding: 25px 19px;
-    }
-
-    h1 {
-        font-size: clamp(27px, 8vw, 38px);
-    }
-
-    .content {
-        font-size: 17px;
-        line-height: 1.85;
-    }
-
-    .signature {
-        margin-top: 38px;
-    }
-
-}
-
-@media(max-width: 350px) {
-
-    .paper {
-        padding: 20px 14px;
-    }
-
-    .content {
-        font-size: 16px;
-    }
-
-}
-
-</style>
-
-</head>
-
-<body>
-
-<header>
-
-    <div class="header-inner">
-
-        <a class="brand" href="${location.origin}/">
-            Adilson de Souza Filho
-        </a>
-
-        <div class="subtitle">
-            AUTOR · TEOLOGIA · FILOSOFIA · EDUCAÇÃO
-        </div>
-
-    </div>
-
-</header>
-
-<main>
-
-    <a class="back" href="${location.origin}/#artigos">
-        ← VOLTAR AOS ARTIGOS
-    </a>
-
-    <article class="paper">
-
-        <div class="category">${safeCategory}</div>
-
-        <h1>${safeTitle}</h1>
-
-        <div class="separator"></div>
-
-        <div class="content">${safeContent}</div>
-
-        <div class="signature">
-
-            <strong>Adilson de Souza Filho</strong>
-
-            <small>
-                Autor · Teologia · Filosofia · Educação
-            </small>
-
-        </div>
-
-    </article>
-
-</main>
-
-<footer>
-
-    Adilson de Souza Filho
-
-    <br><br>
-
-    © ${new Date().getFullYear()} Todos os direitos reservados.
-
-</footer>
-
-</body>
-</html>`;
-
-    articleWindow.document.open();
-    articleWindow.document.write(documentContent);
-    articleWindow.document.close();
-}
-
-/* CRIAR CARD DE ARTIGO */
-
-function createArticleCard(article) {
-
-    const card = document.createElement("article");
-    card.className = "article";
-
-    const category = document.createElement("div");
-    category.className = "category";
-    category.textContent = article.category;
-
-    const title = document.createElement("h3");
-    title.textContent = article.title;
-
-    const description = document.createElement("p");
-    description.textContent = article.description;
-
-    const button = document.createElement("button");
-    button.className = "read-button";
-    button.type = "button";
-    button.textContent = "CONTINUAR LENDO";
-
-    button.addEventListener("click", () => {
-        openArticle(article);
-    });
-
-    card.append(category, title, description, button);
-
-    return card;
-}
-
-/* CARREGAR ARTIGOS DO SERVIDOR */
-
-async function loadArticles() {
-
-    const grid = document.getElementById("articlesGrid");
-
-    try {
-
-        const response = await fetch("./artigos/index.json");
-
-        if (!response.ok) {
-            throw new Error("Não foi possível carregar o índice.");
-        }
-
-        const filenames = await response.json();
-
-        if (!Array.isArray(filenames)) {
-            throw new Error("O índice de artigos não é válido.");
-        }
-
-        grid.innerHTML = "";
-
-        if (filenames.length === 0) {
-
-            grid.innerHTML = `
-                <div class="empty-articles">
-                    Nenhum artigo publicado no momento.
-                </div>
-            `;
-
-            return;
-        }
-
-        for (const filename of filenames) {
-
-            if (
-                typeof filename !== "string" ||
-                !filename.toLowerCase().endsWith(".txt") ||
-                filename.includes("/") ||
-                filename.includes("\\") ||
-                filename.includes("..")
-            ) {
-                continue;
-            }
-
-            try {
-
-                const articleResponse = await fetch(
-                    "./artigos/" + encodeURIComponent(filename)
-                );
-
-                if (!articleResponse.ok) {
-                    console.warn("Artigo não encontrado:", filename);
-                    continue;
-                }
-
-                const rawText = await articleResponse.text();
-
-                if (!rawText.trim()) {
-                    continue;
-                }
-
-                const article = parseArticle(filename, rawText);
-
-                grid.appendChild(createArticleCard(article));
-
-            } catch (error) {
-
-                console.error(
-                    "Erro ao carregar artigo:",
-                    filename,
-                    error
-                );
-
-            }
-
-        }
-
-        if (!grid.children.length) {
-
-            grid.innerHTML = `
-                <div class="empty-articles">
-                    Não foi possível encontrar artigos publicados.
-                </div>
-            `;
-
-        }
-
-    } catch (error) {
-
-        console.error(error);
-
-        grid.innerHTML = `
-            <div class="empty-articles">
-                Não foi possível carregar os artigos.
-                Verifique a pasta artigos e o arquivo index.json.
-            </div>
-        `;
-
-    }
-
-}
-
-loadArticles();
-
-</script>
 
 </body>
 </html>
-
